@@ -1,7 +1,8 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 export default function CollectionsPage() {
   const collections = [
@@ -29,7 +30,7 @@ export default function CollectionsPage() {
     <div className="pt-32 pb-24">
       <div className="container mx-auto px-6">
         <header className="max-w-3xl mb-24 animate-fade-in-up">
-          <span className="text-primary text-sm tracking-extreme uppercase mb-4 block">Our Portfolio</span>
+          <span className="text-primary text-[10px] tracking-extreme uppercase mb-4 block">Our Portfolio</span>
           <h1 className="text-5xl md:text-7xl mb-8 leading-tight">Curated <br /> Collections</h1>
           <p className="text-muted-foreground text-lg font-light leading-relaxed">
             Every collection at Blinkis Atelier is curated around a central theme, exploring specific materials and artistic inspirations that define our signature aesthetic.
@@ -45,7 +46,7 @@ export default function CollectionsPage() {
                 idx % 2 === 1 ? "lg:flex-row-reverse" : ""
               )}
             >
-              <div className="w-full lg:w-1/2 aspect-[4/5] relative overflow-hidden bg-card">
+              <div className="w-full lg:w-1/2 aspect-[4/5] relative overflow-hidden bg-card rounded-[3rem]">
                 {collection.img && (
                   <Image
                     src={collection.img.imageUrl}
@@ -64,7 +65,7 @@ export default function CollectionsPage() {
                 </p>
                 <Link 
                   href={`/collections/${collection.id}`}
-                  className="group flex items-center text-primary tracking-luxury uppercase text-sm font-medium"
+                  className="group flex items-center text-primary tracking-luxury uppercase text-[10px] font-medium"
                 >
                   Explore Pieces 
                   <span className="ml-4 w-12 h-[1px] bg-primary group-hover:w-16 transition-all duration-300" />
@@ -77,5 +78,3 @@ export default function CollectionsPage() {
     </div>
   );
 }
-
-import { cn } from '@/lib/utils';
