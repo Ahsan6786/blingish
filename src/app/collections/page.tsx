@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -49,13 +50,13 @@ export default function CollectionsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-32">
           {pieces.map((piece) => (
-            <div key={piece.id} className="group cursor-pointer">
+            <Link href={`/product/${piece.id}`} key={piece.id} className="group cursor-pointer">
               <div className="relative aspect-[4/5] overflow-hidden bg-card mb-10 rounded-[3rem]">
                 <Image
                   src={piece.img}
                   alt={piece.name}
                   fill
-                  className={`object-cover transition-transform duration-[2000ms] group-hover:scale-150 ${piece.imageClass || ''}`}
+                  className={`object-cover transition-transform duration-[2000ms] group-hover:scale-110 ${piece.imageClass || ''}`}
                 />
                 <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                 <div className="absolute top-8 left-8 overflow-hidden">
@@ -77,7 +78,7 @@ export default function CollectionsPage() {
                 </p>
                 <div className="h-[1px] w-12 bg-border group-hover:w-24 group-hover:bg-primary transition-all duration-700" />
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 

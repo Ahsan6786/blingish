@@ -3,25 +3,31 @@
   "placeholderImages": [
     {
       "id": "jewelry-1",
-      "description": "Exquisite Artisan Piece I",
+      "description": "Luminous Solitaire",
       "imageUrl": "/1.png",
       "imageHint": "diamond ring"
     },
     {
       "id": "jewelry-2",
-      "description": "Exquisite Artisan Piece II",
+      "description": "Gold Sun Pendant Necklace",
       "imageUrl": "/2.png",
       "imageHint": "gold necklace"
     },
     {
       "id": "jewelry-3",
-      "description": "Exquisite Artisan Piece III",
+      "description": "Nautilus Pearl Studs",
       "imageUrl": "/3.png",
       "imageHint": "pearl earrings"
     },
     {
+      "id": "jewelry-3-alt",
+      "description": "Nautilus Pearl Studs Detailed View",
+      "imageUrl": "/3.1.png",
+      "imageHint": "pearl earrings detail"
+    },
+    {
       "id": "jewelry-4",
-      "description": "Exquisite Artisan Piece IV",
+      "description": "Veridian Band",
       "imageUrl": "/4.png",
       "imageHint": "emerald bracelet"
     },
