@@ -1,16 +1,8 @@
-
 import Image from 'next/image';
 import Link from 'next/link';
 
 export default function CollectionsPage() {
   const pieces = [
-    {
-      id: '01',
-      name: 'Luminous Solitaire',
-      collection: 'Celestial Radiance',
-      price: 'On Inquiry',
-      img: '/1.png',
-    },
     {
       id: '02',
       name: 'Gold Sun Pendant Necklace',
