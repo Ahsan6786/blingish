@@ -9,8 +9,8 @@ export default function Home() {
       {/* Hero Section - Minimalist with background image */}
       <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden">
         {/* Background Image Container - Looking for /cover.png in public/ */}
-        <div className="absolute inset-0 z-0 flex items-center justify-center pt-20">
-          <div className="relative w-full h-full max-w-4xl aspect-square md:aspect-video">
+        <div className="absolute inset-0 z-0 flex items-end justify-center pt-20">
+          <div className="relative w-full h-[85%] md:h-full max-w-5xl aspect-square md:aspect-video">
             <Image
               src="/cover.png"
               alt="Blinkis Atelier Hero"
@@ -20,23 +20,23 @@ export default function Home() {
               className="object-contain object-bottom brightness-75 transition-opacity duration-1000"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background/80" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background/90" />
         </div>
         
         {/* Content Over Image */}
-        <div className="relative z-10 text-center px-6 flex flex-col items-center animate-fade-in-up">
-          <span className="text-[9px] md:text-[10px] mb-4 font-light tracking-[0.6em] uppercase text-white/40">
+        <div className="relative z-10 text-center px-6 flex flex-col items-center animate-fade-in-up -translate-y-24 md:translate-y-0">
+          <span className="text-[8px] md:text-[9px] mb-3 font-light tracking-[0.6em] uppercase text-white/40">
             Atelier Blinkis
           </span>
-          <h1 className="text-[12px] md:text-[14px] mb-12 font-light tracking-[0.8em] uppercase text-white/80">
+          <h1 className="text-[11px] md:text-[13px] mb-12 font-light tracking-[0.8em] uppercase text-white/80">
             Timeless Elegance
           </h1>
           
-          <div className="flex flex-col md:flex-row gap-4 mt-8">
-            <Button asChild className="rounded-full px-10 h-12 tracking-[0.3em] uppercase text-[9px] bg-primary hover:bg-primary/90 text-white transition-all duration-500 border-none">
+          <div className="flex flex-col md:flex-row gap-4 mt-4 md:mt-8">
+            <Button asChild className="rounded-full px-12 h-12 tracking-[0.3em] uppercase text-[9px] bg-primary hover:bg-primary/90 text-white transition-all duration-500 border-none">
               <Link href="/collections">Explore Collection</Link>
             </Button>
-            <Button asChild variant="outline" className="rounded-full px-10 h-12 tracking-[0.3em] uppercase text-[9px] bg-transparent border-white/20 hover:bg-white/5 text-white/60 transition-all duration-500">
+            <Button asChild variant="outline" className="rounded-full px-12 h-12 tracking-[0.3em] uppercase text-[9px] bg-background/20 backdrop-blur-sm border-white/10 hover:bg-white/5 text-white/60 transition-all duration-500">
               <Link href="/bespoke">Bespoke Inquiry</Link>
             </Button>
           </div>
