@@ -89,7 +89,7 @@ export default function AboutPage() {
           <p className="text-[10px] tracking-extreme uppercase text-muted-foreground mb-8">Connect with our Atelier</p>
           <div className="flex flex-col items-center justify-center gap-8">
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-              <Button asChild className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] bg-primary hover:bg-primary/90 transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(153,3,75,0.4)]">
+              <Button asChild className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] bg-primary hover:bg-primary/90 transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(195,143,143,0.3)]">
                 <Link href="/collections">
                   Explore the Collection <ArrowRight className="ml-3 w-4 h-4" />
                 </Link>

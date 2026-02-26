@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useParams } from 'next/navigation';
@@ -61,7 +60,6 @@ export default function ProductPage() {
     const isAlreadyInCart = existingCart.some((item: any) => item.id === product.id);
 
     if (!isAlreadyInCart) {
-      // Preserve the exact image being viewed as the primary cart image
       const cartItem = {
         ...product,
         img: product.images[currentImageIndex],
@@ -184,7 +182,7 @@ export default function ProductPage() {
             <div className="flex flex-col sm:flex-row gap-4 mt-auto">
               <Button 
                 onClick={handleAddToCart}
-                className="flex-1 h-16 tracking-extreme uppercase text-[10px] rounded-full bg-primary hover:bg-primary/80 transition-all duration-700 shadow-[0_0_20px_rgba(48,0,31,0.3)]"
+                className="flex-1 h-16 tracking-extreme uppercase text-[10px] rounded-full bg-primary hover:bg-primary/80 transition-all duration-700"
               >
                 Add to Collection <ShoppingBag className="ml-3 w-4 h-4" />
               </Button>
