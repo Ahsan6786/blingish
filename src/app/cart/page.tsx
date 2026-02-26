@@ -67,9 +67,8 @@ export default function CartPage() {
   return (
     <div className="pt-48 pb-32 min-h-screen bg-background">
       <div className="container mx-auto px-6">
-        <Link href="/collections" className="inline-flex items-center text-[10px] tracking-extreme uppercase text-muted-foreground hover:text-primary transition-colors mb-12 group">
-          <ArrowLeft className="w-3 h-3 mr-4 transition-transform group-hover:-translate-x-1" />
-          Return to Gallery
+        <Link href="/collections" className="inline-flex items-center text-muted-foreground hover:text-primary transition-colors mb-12 group p-2 -ml-2">
+          <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
         </Link>
 
         <h1 className="text-3xl md:text-5xl font-light tracking-luxury uppercase mb-20 text-center animate-fade-in-up">Your Cart</h1>

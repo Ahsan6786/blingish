@@ -83,9 +83,8 @@ export default function ProductPage() {
   return (
     <div className="pt-32 pb-24 min-h-screen bg-background">
       <div className="container mx-auto px-6">
-        <Link href="/collections" className="inline-flex items-center text-[9px] tracking-extreme uppercase text-muted-foreground hover:text-primary transition-colors mb-12 group">
-          <ArrowLeft className="w-3 h-3 mr-4 transition-transform group-hover:-translate-x-1" />
-          Back to Collection
+        <Link href="/collections" className="inline-flex items-center text-muted-foreground hover:text-primary transition-colors mb-12 group p-2 -ml-2">
+          <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-32">

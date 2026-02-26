@@ -10,9 +10,8 @@ export default function BespokePage() {
   return (
     <div className="pt-48 pb-24 bg-background min-h-screen">
       <div className="container mx-auto px-6">
-        <Link href="/" className="inline-flex items-center text-[10px] tracking-extreme uppercase text-muted-foreground hover:text-primary transition-colors mb-12 group">
-          <ArrowLeft className="w-3 h-3 mr-4 transition-transform group-hover:-translate-x-1" />
-          Back to Home
+        <Link href="/" className="inline-flex items-center text-muted-foreground hover:text-primary transition-colors mb-12 group p-2 -ml-2">
+          <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
         </Link>
 
         <header className="max-w-4xl mx-auto text-center mb-24 animate-fade-in-up">
