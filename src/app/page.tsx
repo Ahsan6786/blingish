@@ -73,9 +73,9 @@ export default function Home() {
       {/* Featured Collections Section */}
       <section className="py-40 bg-background border-t border-white/5">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-16 lg:gap-32">
-            <Link href="/collections" className="group block text-center">
-              <div className="relative aspect-[4/5] w-full mb-10 overflow-hidden rounded-[4rem] bg-card/40">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-24">
+            <Link href="/collections" className="group block text-center max-w-[280px] mx-auto w-full">
+              <div className="relative aspect-[4/5] w-full mb-8 overflow-hidden rounded-[3rem] bg-card/40 border border-white/5">
                 <video
                   src="/2.mp4"
                   autoPlay
@@ -85,27 +85,29 @@ export default function Home() {
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 brightness-75"
                 />
               </div>
-              <h3 className="text-xs tracking-[0.5em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Celestial</h3>
+              <h3 className="text-[10px] tracking-[0.5em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Celestial</h3>
             </Link>
-            <Link href="/collections" className="group block text-center">
-              <div className="relative aspect-[4/5] w-full mb-10 overflow-hidden rounded-[4rem] bg-card/40">
+            
+            <Link href="/collections" className="group block text-center max-w-[280px] mx-auto w-full">
+              <div className="relative aspect-[4/5] w-full mb-8 overflow-hidden rounded-[3rem] bg-card/40 border border-white/5">
                 <img
                   src="https://images.unsplash.com/photo-1764591576264-ad2e0e4e793c?q=80&w=1000"
                   alt="Emerald Masterpieces"
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 brightness-75"
                 />
               </div>
-              <h3 className="text-xs tracking-[0.5em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Verdant</h3>
+              <h3 className="text-[10px] tracking-[0.5em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Verdant</h3>
             </Link>
-            <Link href="/collections" className="group block text-center">
-              <div className="relative aspect-[4/5] w-full mb-10 overflow-hidden rounded-[4rem] bg-card/40">
+
+            <Link href="/collections" className="group block text-center max-w-[280px] mx-auto w-full">
+              <div className="relative aspect-[4/5] w-full mb-8 overflow-hidden rounded-[3rem] bg-card/40 border border-white/5">
                 <img
                   src="https://images.unsplash.com/photo-1623057896740-99f8c2f090fc?q=80&w=1000"
                   alt="Rose Gold Collection"
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 brightness-75"
                 />
               </div>
-              <h3 className="text-xs tracking-[0.5em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Roseate</h3>
+              <h3 className="text-[10px] tracking-[0.5em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Roseate</h3>
             </Link>
           </div>
         </div>
