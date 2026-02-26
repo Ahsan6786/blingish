@@ -1,8 +1,9 @@
+
 "use client";
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { ShoppingBag, Heart, Menu, X } from 'lucide-react';
+import { ShoppingBag, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export default function Navbar() {
@@ -44,7 +45,7 @@ export default function Navbar() {
             <Link 
               key={link.name} 
               href={link.href} 
-              className="text-xs font-medium tracking-luxury uppercase hover:text-primary transition-colors"
+              className="text-[10px] font-medium tracking-luxury uppercase hover:text-primary transition-colors"
             >
               {link.name}
             </Link>
@@ -63,15 +64,12 @@ export default function Navbar() {
             <Link 
               key={link.name} 
               href={link.href} 
-              className="text-xs font-medium tracking-luxury uppercase hover:text-primary transition-colors"
+              className="text-[10px] font-medium tracking-luxury uppercase hover:text-primary transition-colors"
             >
               {link.name}
             </Link>
           ))}
           <div className="flex items-center space-x-6 ml-4 border-l border-white/10 pl-10">
-            <Link href="/wishlist">
-              <Heart className="w-4 h-4 hover:text-primary transition-colors" />
-            </Link>
             <Link href="/cart">
               <ShoppingBag className="w-4 h-4 hover:text-primary transition-colors" />
             </Link>
@@ -80,9 +78,6 @@ export default function Navbar() {
 
         {/* Mobile Action Icons */}
         <div className="lg:hidden flex items-center space-x-4">
-          <Link href="/wishlist">
-            <Heart className="w-5 h-5" />
-          </Link>
           <Link href="/cart">
             <ShoppingBag className="w-5 h-5" />
           </Link>
@@ -103,19 +98,12 @@ export default function Navbar() {
               <Link 
                 key={link.name} 
                 href={link.href} 
-                className="text-2xl font-headline tracking-luxury uppercase"
+                className="text-xl font-headline tracking-luxury uppercase"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {link.name}
               </Link>
             ))}
-            <Link 
-              href="/wishlist" 
-              className="text-2xl font-headline tracking-luxury uppercase flex items-center"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Wishlist <Heart className="ml-4 w-6 h-6" />
-            </Link>
           </div>
         </div>
       )}

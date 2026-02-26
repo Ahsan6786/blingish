@@ -3,8 +3,8 @@
   "placeholderImages": [
     {
       "id": "hero-main",
-      "description": "Luxurious jewelry set on dark background",
-      "imageUrl": "https://picsum.photos/seed/blinkis-hero/1920/1080",
+      "description": "Luxurious hero cover image",
+      "imageUrl": "/images/cover.png",
       "imageHint": "luxury jewelry"
     },
     {
