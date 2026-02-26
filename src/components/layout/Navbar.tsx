@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { ShoppingBag, Menu, X } from 'lucide-react';
+import { ShoppingBag, Menu, X, Instagram } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
@@ -21,6 +21,7 @@ export default function Navbar() {
   const [mounted, setMounted] = useState(false);
   const [videoEnded, setVideoEnded] = useState(false);
   const pathname = usePathname();
+  const instagramUrl = "https://www.instagram.com/blingish_jewels_?igsh=YXUxNjUyemUxZ2x4";
 
   useEffect(() => {
     setMounted(true);
@@ -52,7 +53,8 @@ export default function Navbar() {
     };
   }, []);
 
-  // On home page, be transparent until scroll OR video ends.
+  if (!mounted) return null;
+
   const isHome = pathname === '/';
   const isOpaque = !isHome || isScrolled || videoEnded;
 
@@ -85,7 +87,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Branding - Minimalist Central Logo */}
+        {/* Branding */}
         <Link href="/" className="flex flex-col items-center shrink-0">
           <span className="text-xl font-headline tracking-[0.5em] uppercase text-primary leading-none">Blingish</span>
           <span className="text-[7px] tracking-[0.6em] uppercase font-light text-muted-foreground mt-2">Jewels</span>
@@ -102,10 +104,13 @@ export default function Navbar() {
               {link.name}
             </Link>
           ))}
-          <div className="flex items-center ml-4 border-l border-white/10 pl-10">
+          <div className="flex items-center ml-4 border-l border-white/10 pl-8 space-x-6">
+            <Link href={instagramUrl} target="_blank" className="text-white/70 hover:text-primary transition-colors">
+              <Instagram className="w-4 h-4" />
+            </Link>
             <Link href="/cart" className="relative">
               <ShoppingBag className="w-4 h-4 text-white/70 hover:text-primary transition-colors" />
-              {mounted && cartCount > 0 && (
+              {cartCount > 0 && (
                 <span className="absolute -top-2 -right-2 bg-primary text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center animate-in zoom-in">
                   {cartCount}
                 </span>
@@ -114,11 +119,14 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Bag Icon */}
-        <div className="lg:hidden">
+        {/* Mobile Icons */}
+        <div className="lg:hidden flex items-center space-x-4">
+          <Link href={instagramUrl} target="_blank" className="text-white/70">
+            <Instagram className="w-5 h-5" />
+          </Link>
           <Link href="/cart" className="relative">
-            <ShoppingBag className="w-5 h-5" />
-            {mounted && cartCount > 0 && (
+            <ShoppingBag className="w-5 h-5 text-white/70" />
+            {cartCount > 0 && (
               <span className="absolute -top-2 -right-2 bg-primary text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center">
                 {cartCount}
               </span>
@@ -127,8 +135,8 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu Overlay - Fully Opaque */}
-      {mounted && mobileMenuOpen && (
+      {/* Mobile Menu Overlay */}
+      {mobileMenuOpen && (
         <div className="fixed inset-0 bg-background z-[100] flex flex-col p-10 animate-in fade-in duration-300">
           <div className="flex justify-between items-center mb-20">
             <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex flex-col">
@@ -153,6 +161,14 @@ export default function Navbar() {
                 {link.name}
               </Link>
             ))}
+            <Link 
+              href={instagramUrl} 
+              target="_blank"
+              className="text-lg font-light tracking-[0.4em] uppercase text-primary flex items-center gap-3 pt-4"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <Instagram className="w-5 h-5" /> Instagram
+            </Link>
           </div>
           
           <div className="mt-auto pb-10 text-center">
