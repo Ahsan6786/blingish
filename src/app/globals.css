@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -54,6 +55,11 @@
 
 .hover-lift {
   @apply transition-transform duration-500 hover:-translate-y-2;
+}
+
+/* Ensure buttons and cards are elegantly rounded */
+.rounded-full-btn {
+  @apply rounded-full;
 }
 
 .text-gold {
