@@ -46,19 +46,15 @@ export default function Home() {
           />
         )}
         <div className="relative z-10 text-center px-6 max-w-4xl flex flex-col items-center">
-          <div className="animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-            <span className="text-primary text-sm tracking-extreme uppercase mb-4 block">Crafting Eternity</span>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl mb-8 leading-tight">
-              Elegance Reimagined <br /> for the Modern Muse
+          <div className="animate-fade-in-up pt-20" style={{ animationDelay: '200ms' }}>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl mb-12 leading-tight">
+              Timeless <br /> Elegance
             </h1>
-            <p className="text-muted-foreground text-lg mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-              Discover a world where timeless artisan craftsmanship meets contemporary design, creating jewelry that tells your unique story.
-            </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-              <Button asChild size="lg" className="px-10 h-14 tracking-luxury uppercase">
-                <Link href="/collections">Explore Collections</Link>
+              <Button asChild size="lg" className="px-12 h-14 tracking-luxury uppercase rounded-full">
+                <Link href="/collections">The Collections</Link>
               </Button>
-              <Button variant="outline" asChild size="lg" className="px-10 h-14 tracking-luxury uppercase border-white/20 hover:bg-white/10">
+              <Button variant="outline" asChild size="lg" className="px-12 h-14 tracking-luxury uppercase border-white/20 hover:bg-white/10 rounded-full">
                 <Link href="/bespoke">Bespoke Inquiry</Link>
               </Button>
             </div>
@@ -76,7 +72,7 @@ export default function Home() {
           <div className="flex flex-col items-center text-center mb-16">
             <h2 className="text-3xl md:text-4xl mb-6">Curated Collections</h2>
             <div className="w-12 h-[1px] bg-primary mb-6" />
-            <p className="text-muted-foreground max-w-xl">
+            <p className="text-muted-foreground max-w-xl font-light">
               Each piece is a testament to our dedication to beauty and precision.
             </p>
           </div>
@@ -88,7 +84,7 @@ export default function Home() {
                 href={collection.href}
                 className="group relative flex flex-col overflow-hidden"
               >
-                <div className="relative aspect-[4/5] mb-6 overflow-hidden bg-card">
+                <div className="relative aspect-[4/5] mb-6 overflow-hidden bg-card rounded-2xl">
                   {collection.img && (
                     <Image
                       src={collection.img.imageUrl}
@@ -145,12 +141,12 @@ export default function Home() {
       <section className="relative py-32 overflow-hidden">
         <div className="absolute inset-0 bg-accent/10 pointer-events-none" />
         <div className="container mx-auto px-6 flex flex-col items-center relative z-10 text-center">
-          <h2 className="text-3xl md:text-5xl mb-8">Uniquely Yours</h2>
+          <h2 className="text-3xl md:text-5xl mb-8 uppercase tracking-widest leading-tight">Uniquely <br /> Yours</h2>
           <p className="text-muted-foreground text-lg mb-12 max-w-2xl leading-relaxed font-light">
             Collaborate with our designers to bring your vision to life. From engagement rings to heritage reconstructions, we specialize in the extraordinary.
           </p>
-          <Button asChild variant="outline" size="lg" className="h-16 px-12 tracking-extreme uppercase border-primary/50 hover:bg-primary/10 hover:border-primary">
-            <Link href="/bespoke">Start Your Bespoke Journey</Link>
+          <Button asChild variant="outline" size="lg" className="h-16 px-12 tracking-extreme uppercase border-primary/50 hover:bg-primary/10 hover:border-primary rounded-full">
+            <Link href="/bespoke">Start Your Journey</Link>
           </Button>
         </div>
       </section>
