@@ -9,13 +9,13 @@ export default function SplashScreen() {
   const [shouldRender, setShouldRender] = useState(true);
 
   useEffect(() => {
-    // Show splash for 3 seconds
+    // Show splash for 2 seconds
     const timer = setTimeout(() => {
       setIsVisible(false);
       // Wait for fade-out animation to complete before removing from DOM
       const removeTimer = setTimeout(() => setShouldRender(false), 1000);
       return () => clearTimeout(removeTimer);
-    }, 3000);
+    }, 2000);
 
     return () => clearTimeout(timer);
   }, []);
