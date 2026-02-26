@@ -45,9 +45,9 @@
   @apply bg-background/80 backdrop-blur-md border-b border-white/5;
 }
 
-/* Force buttons to be fully rounded for luxury feel */
-button, .button, [role="button"] {
-  @apply rounded-full !important;
+/* Force buttons to be perfectly pill-shaped for luxury feel */
+button, .button, [role="button"], .rounded-md {
+  border-radius: 9999px !important;
 }
 
 .text-gold {
