@@ -16,7 +16,7 @@ export default function CollectionsPage() {
       collection: 'Verdant Aura',
       price: 'On Inquiry',
       img: '/2.png',
-      imageClass: 'object-top -translate-y-10 scale-125',
+      imageClass: 'object-center scale-100',
     },
     {
       id: '03',
