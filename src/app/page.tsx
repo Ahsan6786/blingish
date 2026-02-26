@@ -1,4 +1,3 @@
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -13,7 +12,7 @@ export default function Home() {
           <div className="relative w-full h-[85%] md:h-full max-w-5xl aspect-square md:aspect-video">
             <Image
               src="/cover.png"
-              alt="Blinkis Atelier Hero"
+              alt="Blingish Atelier Hero"
               fill
               priority
               unoptimized
@@ -26,7 +25,7 @@ export default function Home() {
         {/* Content Over Image */}
         <div className="relative z-10 text-center px-6 flex flex-col items-center animate-fade-in-up -translate-y-24 md:translate-y-0">
           <span className="text-[8px] md:text-[9px] mb-3 font-light tracking-[0.6em] uppercase text-white/40">
-            Atelier Blinkis
+            Atelier Blingish
           </span>
           <h1 className="text-[11px] md:text-[13px] mb-12 font-light tracking-[0.8em] uppercase text-white/80">
             Timeless Elegance

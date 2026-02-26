@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -54,7 +53,7 @@ export default function Navbar() {
 
         {/* Branding - Minimalist Central Logo */}
         <Link href="/" className="flex flex-col items-center shrink-0">
-          <span className="text-xl font-headline tracking-[0.5em] uppercase text-primary leading-none">Blinkis</span>
+          <span className="text-xl font-headline tracking-[0.5em] uppercase text-primary leading-none">Blingish</span>
           <span className="text-[7px] tracking-[0.6em] uppercase font-light text-muted-foreground mt-2">Atelier</span>
         </Link>
 
@@ -88,7 +87,7 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 bg-background z-[60] flex flex-col p-10 animate-in fade-in slide-in-from-top-4">
           <div className="flex justify-between items-center mb-16">
-            <span className="text-xl font-headline tracking-[0.5em] uppercase text-primary">Blinkis</span>
+            <span className="text-xl font-headline tracking-[0.5em] uppercase text-primary">Blingish</span>
             <button onClick={() => setMobileMenuOpen(false)}>
               <X className="w-6 h-6" />
             </button>

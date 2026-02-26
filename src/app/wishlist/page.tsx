@@ -19,16 +19,16 @@ export default function WishlistPage() {
   ];
 
   useEffect(() => {
-    const savedIds = JSON.parse(localStorage.getItem('blinkis-wishlist') || '[]');
+    const savedIds = JSON.parse(localStorage.getItem('blingish-wishlist') || '[]');
     const items = allProducts.filter(p => savedIds.includes(p.id));
     setWishlistItems(items);
     setLoading(false);
   }, []);
 
   const removeFromWishlist = (id: string) => {
-    const savedIds = JSON.parse(localStorage.getItem('blinkis-wishlist') || '[]');
+    const savedIds = JSON.parse(localStorage.getItem('blingish-wishlist') || '[]');
     const newIds = savedIds.filter((item: string) => item !== id);
-    localStorage.setItem('blinkis-wishlist', JSON.stringify(newIds));
+    localStorage.setItem('blingish-wishlist', JSON.stringify(newIds));
     setWishlistItems(wishlistItems.filter(item => item.id !== id));
   };
 
@@ -41,7 +41,7 @@ export default function WishlistPage() {
           <span className="text-primary text-sm tracking-extreme uppercase mb-4 block">Personal Selection</span>
           <h1 className="text-5xl md:text-7xl mb-8 leading-tight">Your Wishlist</h1>
           <p className="text-muted-foreground text-lg font-light leading-relaxed max-w-2xl">
-            A private curated collection of your favorite pieces from the Blinkis Atelier. Save these for future consideration or share with our concierge for a private viewing.
+            A private curated collection of your favorite pieces from the Blingish Atelier. Save these for future consideration or share with our concierge for a private viewing.
           </p>
         </header>
 

@@ -1,4 +1,3 @@
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -33,7 +32,7 @@ export default function CollectionsPage() {
           <span className="text-primary text-[10px] tracking-extreme uppercase mb-4 block">Our Portfolio</span>
           <h1 className="text-5xl md:text-7xl mb-8 leading-tight">Curated <br /> Collections</h1>
           <p className="text-muted-foreground text-lg font-light leading-relaxed">
-            Every collection at Blinkis Atelier is curated around a central theme, exploring specific materials and artistic inspirations that define our signature aesthetic.
+            Every collection at Blingish Atelier is curated around a central theme, exploring specific materials and artistic inspirations that define our signature aesthetic.
           </p>
         </header>
 

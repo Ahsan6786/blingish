@@ -1,5 +1,6 @@
 import { Mail, Phone, MessageSquare, Clock, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import Image from 'next/image';
 
 export default function ContactPage() {
   return (
@@ -28,7 +29,7 @@ export default function ContactPage() {
             <p className="text-muted-foreground text-sm font-light leading-relaxed mb-6">
               Expect a response within 24 hours from our dedicated team.
             </p>
-            <p className="text-foreground font-medium">concierge@blinkis.com</p>
+            <p className="text-foreground font-medium">concierge@blingish.com</p>
           </div>
           <div className="bg-card/40 border border-white/5 p-10 flex flex-col items-center text-center hover:border-primary/40 transition-all duration-500">
             <MessageSquare className="w-8 h-8 text-primary mb-6" />
@@ -52,7 +53,7 @@ export default function ContactPage() {
           <div className="max-w-xl">
             <h2 className="text-3xl mb-6">Visit Our London Salon</h2>
             <p className="text-muted-foreground mb-8 font-light leading-relaxed">
-              Experience the craftsmanship of Blinkis Atelier in person. Our private viewing room provides a discrete environment to explore our collections and discuss bespoke designs.
+              Experience the craftsmanship of Blingish Atelier in person. Our private viewing room provides a discrete environment to explore our collections and discuss bespoke designs.
             </p>
             <div className="flex items-start space-x-4 mb-8">
               <MapPin className="w-6 h-6 text-primary shrink-0" />
@@ -62,8 +63,8 @@ export default function ContactPage() {
           </div>
           <div className="w-full lg:w-1/2 aspect-video bg-muted relative overflow-hidden">
              <Image 
-                src="https://picsum.photos/seed/blinkis-salon/1200/800" 
-                alt="Blinkis Atelier Salon" 
+                src="https://picsum.photos/seed/blingish-salon/1200/800" 
+                alt="Blingish Atelier Salon" 
                 fill 
                 className="object-cover brightness-50"
              />

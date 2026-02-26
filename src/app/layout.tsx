@@ -5,8 +5,8 @@ import Footer from '@/components/layout/Footer';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Blinkis Atelier | Timeless Jewelry Design',
-  description: 'Exquisite bespoke jewelry and curated collections from Blinkis Atelier.',
+  title: 'Blingish Atelier | Timeless Jewelry Design',
+  description: 'Exquisite bespoke jewelry and curated collections from Blingish Atelier.',
 };
 
 export default function RootLayout({

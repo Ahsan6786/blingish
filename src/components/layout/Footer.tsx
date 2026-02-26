@@ -9,7 +9,7 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="flex flex-col space-y-6">
             <Link href="/" className="flex flex-col">
-              <span className="text-2xl font-headline tracking-extreme uppercase text-primary">Blinkis</span>
+              <span className="text-2xl font-headline tracking-extreme uppercase text-primary">Blingish</span>
               <span className="text-[10px] tracking-extreme uppercase font-light text-muted-foreground">Atelier</span>
             </Link>
             <p className="text-muted-foreground text-sm font-light leading-relaxed">
@@ -73,7 +73,7 @@ export default function Footer() {
 
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 space-y-4 md:space-y-0">
           <p className="text-muted-foreground text-[10px] tracking-luxury uppercase">
-            &copy; {new Date().getFullYear()} Blinkis Atelier. All rights reserved.
+            &copy; {new Date().getFullYear()} Blingish Atelier. All rights reserved.
           </p>
           <div className="flex items-center space-x-6">
             <span className="text-[10px] tracking-luxury uppercase text-muted-foreground/50">Paris</span>
