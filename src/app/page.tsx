@@ -29,9 +29,15 @@ export default function Home() {
   }, [videoEnded]);
 
   return (
-    <div className="flex flex-col w-full min-h-screen bg-background overflow-hidden">
+    <div className="flex flex-col w-full min-h-screen bg-background overflow-hidden relative">
+      {/* Background Atmosphere */}
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 blur-[180px] rounded-full mix-blend-screen -translate-y-1/2 translate-x-1/4" />
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-primary/3 blur-[150px] rounded-full mix-blend-screen translate-y-1/4 -translate-x-1/4" />
+      </div>
+
       {/* Hero Section */}
-      <section className="relative h-screen w-full flex flex-col items-center justify-center">
+      <section className="relative h-screen w-full flex flex-col items-center justify-center z-10">
         <div className="absolute inset-0 z-0">
           <video
             src="/a.mov"
@@ -41,7 +47,7 @@ export default function Home() {
             onEnded={handleVideoEnd}
             className="w-full h-full object-cover brightness-[0.4]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-background" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-background" />
         </div>
         
         <div className="relative z-10 text-center px-6 flex flex-col items-center">
@@ -65,10 +71,10 @@ export default function Home() {
       </section>
 
       {/* Transition CTA Section */}
-      <section className="py-24 bg-background flex flex-col items-center justify-center border-b border-white/5">
+      <section className="py-24 bg-background/50 backdrop-blur-sm flex flex-col items-center justify-center border-b border-white/5 relative z-10">
         <div className="container mx-auto px-6 text-center animate-fade-in-up">
           <p className="text-[10px] tracking-extreme uppercase text-muted-foreground mb-12">Curated Masterpieces</p>
-          <Button asChild className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] bg-[#30001F] hover:bg-white hover:text-black transition-all duration-700 border border-white/10 shadow-[0_0_30px_rgba(48,0,31,0.4)]">
+          <Button asChild className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] bg-[#30001F] hover:bg-white hover:text-black transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(48,0,31,0.6)]">
             <Link href="/collections">
               Explore the Collection <ArrowRight className="ml-3 w-3.5 h-3.5" />
             </Link>
@@ -77,7 +83,7 @@ export default function Home() {
       </section>
 
       {/* The Story Section */}
-      <section className="py-32 md:py-64 bg-background relative overflow-hidden">
+      <section className="py-32 md:py-64 bg-transparent relative overflow-hidden z-10">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
             
@@ -131,13 +137,12 @@ export default function Home() {
           </div>
         </div>
         
-        {/* Decorative Elements */}
+        {/* Decorative Elements Sectional */}
         <div className="absolute top-1/4 -left-48 w-96 h-96 bg-primary/10 blur-[150px] rounded-full pointer-events-none animate-pulse" />
-        <div className="absolute bottom-1/4 -right-48 w-[600px] h-[600px] bg-accent/5 blur-[200px] rounded-full pointer-events-none animate-pulse" />
       </section>
 
       {/* Subtle CTA Section */}
-      <section className="pb-32 text-center">
+      <section className="pb-32 text-center relative z-10">
          <div className="container mx-auto px-6">
             <div className="h-[1px] w-32 bg-primary/20 mx-auto mb-16" />
             <p className="text-[10px] tracking-extreme uppercase text-muted-foreground mb-8">Ready to begin your journey?</p>
