@@ -1,0 +1,53 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-main",
+      "description": "Luxurious jewelry set on dark background",
+      "imageUrl": "https://picsum.photos/seed/blinkis-hero/1920/1080",
+      "imageHint": "luxury jewelry"
+    },
+    {
+      "id": "collection-celestial",
+      "description": "Diamond necklace and earrings collection",
+      "imageUrl": "https://picsum.photos/seed/blinkis-celestial/800/1000",
+      "imageHint": "diamond jewelry"
+    },
+    {
+      "id": "collection-verdant",
+      "description": "Emerald and gold artisan pieces",
+      "imageUrl": "https://picsum.photos/seed/blinkis-verdant/800/1000",
+      "imageHint": "emerald jewelry"
+    },
+    {
+      "id": "collection-roseate",
+      "description": "Rose gold and pink sapphire selection",
+      "imageUrl": "https://picsum.photos/seed/blinkis-roseate/800/1000",
+      "imageHint": "rose gold"
+    },
+    {
+      "id": "product-ring-1",
+      "description": "Signature rose gold diamond ring",
+      "imageUrl": "https://picsum.photos/seed/ring1/800/800",
+      "imageHint": "diamond ring"
+    },
+    {
+      "id": "product-necklace-1",
+      "description": "Elegant gold pendant necklace",
+      "imageUrl": "https://picsum.photos/seed/necklace1/800/800",
+      "imageHint": "gold necklace"
+    },
+    {
+      "id": "product-earrings-1",
+      "description": "Exquisite drop pearl earrings",
+      "imageUrl": "https://picsum.photos/seed/earrings1/800/800",
+      "imageHint": "pearl earrings"
+    },
+    {
+      "id": "bespoke-hero",
+      "description": "Jewelry designer working at a bench",
+      "imageUrl": "https://picsum.photos/seed/bespoke/1200/800",
+      "imageHint": "jewelry craft"
+    }
+  ]
+}
