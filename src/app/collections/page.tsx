@@ -16,6 +16,7 @@ export default function CollectionsPage() {
       collection: 'Verdant Aura',
       price: 'On Inquiry',
       img: '/2.png',
+      imageClass: 'object-top translate-y-8 scale-110', // Shifted down and slightly scaled for better framing
     },
     {
       id: '03',
@@ -54,7 +55,7 @@ export default function CollectionsPage() {
                   src={piece.img}
                   alt={piece.name}
                   fill
-                  className="object-cover transition-transform duration-[2000ms] group-hover:scale-110"
+                  className={`object-cover transition-transform duration-[2000ms] group-hover:scale-125 ${piece.imageClass || ''}`}
                 />
                 <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                 <div className="absolute top-8 left-8 overflow-hidden">
