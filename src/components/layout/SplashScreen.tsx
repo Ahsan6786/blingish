@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -12,6 +13,9 @@ export default function SplashScreen() {
     // Show splash for 2 seconds
     const timer = setTimeout(() => {
       setIsVisible(false);
+      // Notify the app that the splash sequence has finished
+      window.dispatchEvent(new Event('blingish-splash-finished'));
+      
       // Wait for fade-out animation to complete before removing from DOM
       const removeTimer = setTimeout(() => setShouldRender(false), 1000);
       return () => clearTimeout(removeTimer);

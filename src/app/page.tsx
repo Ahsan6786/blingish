@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { ArrowRight, Instagram } from 'lucide-react';
 
 export default function Home() {
+  const [splashFinished, setSplashFinished] = useState(false);
   const [videoEnded, setVideoEnded] = useState(false);
   const [showText, setShowText] = useState(false);
   const instagramUrl = "https://www.instagram.com/blingish_jewels_?igsh=YXUxNjUyemUxZ2x4";
@@ -19,18 +20,32 @@ export default function Home() {
   };
 
   useEffect(() => {
-    const backupTimer = setTimeout(() => {
-      if (!videoEnded) handleVideoEnd();
-    }, 8000);
+    const handleSplashFinished = () => setSplashFinished(true);
+    window.addEventListener('blingish-splash-finished', handleSplashFinished);
+    
+    // Safety timeout in case event is missed
+    const safetyTimer = setTimeout(() => setSplashFinished(true), 3000);
+
+    return () => {
+      window.removeEventListener('blingish-splash-finished', handleSplashFinished);
+      clearTimeout(safetyTimer);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (splashFinished && !videoEnded) {
+      // Small backup timer to ensure text shows if video metadata fails
+      const backupTimer = setTimeout(() => {
+        if (!videoEnded) handleVideoEnd();
+      }, 10000);
+      return () => clearTimeout(backupTimer);
+    }
     
     if (videoEnded) {
       const textTimer = setTimeout(() => setShowText(true), 300);
-      return () => {
-        clearTimeout(textTimer);
-      };
+      return () => clearTimeout(textTimer);
     }
-    return () => clearTimeout(backupTimer);
-  }, [videoEnded]);
+  }, [videoEnded, splashFinished]);
 
   return (
     <div className="flex flex-col w-full min-h-screen bg-background overflow-hidden relative">
@@ -41,14 +56,16 @@ export default function Home() {
 
       <section className="relative h-screen w-full flex flex-col items-center justify-center z-10">
         <div className="absolute inset-0 z-0">
-          <video
-            src="/a.mov"
-            autoPlay
-            muted
-            playsInline
-            onEnded={handleVideoEnd}
-            className="w-full h-full object-cover brightness-[0.4]"
-          />
+          {splashFinished && (
+            <video
+              src="/a.mov"
+              autoPlay
+              muted
+              playsInline
+              onEnded={handleVideoEnd}
+              className="w-full h-full object-cover brightness-[0.4] animate-in fade-in duration-1000"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-background" />
         </div>
         
