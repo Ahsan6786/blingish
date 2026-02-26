@@ -41,11 +41,16 @@ export default function CartPage() {
     localStorage.setItem('blingish-cart', JSON.stringify(newCart));
   };
 
+  // Calculate total items (sum of quantities)
+  const totalItems = cartItems.reduce((acc, item) => acc + (item.quantity || 1), 0);
+
   if (loading) return null;
 
   return (
     <div className="pt-48 pb-32 min-h-screen bg-background">
       <div className="container mx-auto px-6">
+        <h1 className="text-3xl md:text-5xl font-light tracking-luxury uppercase mb-20 text-center animate-fade-in-up">Your Cart</h1>
+        
         {cartItems.length > 0 ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
             <div className="lg:col-span-2 space-y-12">
@@ -99,7 +104,7 @@ export default function CartPage() {
                 <div className="space-y-6 mb-10">
                   <div className="flex justify-between text-[10px] tracking-extreme uppercase text-muted-foreground">
                     <span>Items</span>
-                    <span>{cartItems.length}</span>
+                    <span>{totalItems}</span>
                   </div>
                   <div className="flex justify-between text-[10px] tracking-extreme uppercase text-muted-foreground">
                     <span>Shipping</span>
