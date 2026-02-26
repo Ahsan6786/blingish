@@ -18,6 +18,7 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
+    { name: 'Home', href: '/' },
     { name: 'Collections', href: '/collections' },
     { name: 'Bespoke', href: '/bespoke' },
     { name: 'About', href: '/about' },
