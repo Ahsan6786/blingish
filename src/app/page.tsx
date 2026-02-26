@@ -75,9 +75,9 @@ export default function Home() {
       <section className="py-24 bg-background/50 backdrop-blur-sm flex flex-col items-center justify-center border-b border-white/5 relative z-10">
         <div className="container mx-auto px-6 text-center animate-fade-in-up">
           <p className="text-[10px] tracking-extreme uppercase text-muted-foreground mb-12">Curated Masterpieces</p>
-          <Button asChild className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] bg-[#30001F] hover:bg-white hover:text-black transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(48,0,31,0.6)]">
+          <Button asChild className="rounded-full px-8 h-12 tracking-extreme uppercase text-[9px] bg-[#30001F] hover:bg-white hover:text-black transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(48,0,31,0.6)]">
             <Link href="/collections">
-              Explore the Collection <ArrowRight className="ml-3 w-3.5 h-3.5" />
+              Explore the Collection <ArrowRight className="ml-3 w-3 h-3" />
             </Link>
           </Button>
         </div>
@@ -143,13 +143,18 @@ export default function Home() {
       </section>
 
       {/* Subtle CTA Section */}
-      <section className="pb-32 text-center relative z-10">
+      <section className="pb-40 text-center relative z-10">
          <div className="container mx-auto px-6">
             <div className="h-[1px] w-32 bg-primary/20 mx-auto mb-16" />
-            <p className="text-[10px] tracking-extreme uppercase text-muted-foreground mb-8">Ready to begin your journey?</p>
-            <Link href="/bespoke" className="text-2xl md:text-4xl font-light tracking-luxury hover:text-primary transition-all duration-500 block">
-               Request a Private Consultation
-            </Link>
+            <p className="text-[10px] tracking-extreme uppercase text-muted-foreground mb-12">Experience the Radiance</p>
+            <h2 className="text-2xl md:text-5xl font-light tracking-luxury mb-16">
+              Discover Your Signature Piece
+            </h2>
+            <Button asChild className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] bg-[#30001F] hover:bg-white hover:text-black transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(48,0,31,0.4)]">
+              <Link href="/collections">
+                Explore the Collection <ArrowRight className="ml-3 w-4 h-4" />
+              </Link>
+            </Button>
          </div>
       </section>
     </div>
