@@ -51,7 +51,7 @@ export default function CollectionsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-32">
           {pieces.map((piece) => (
             <Link href={`/product/${piece.id}`} key={piece.id} className="group cursor-pointer">
-              <div className="relative aspect-[4/5] overflow-hidden bg-card mb-10 rounded-[3rem]">
+              <div className="relative aspect-[4/5] overflow-hidden bg-card mb-10 rounded-[1.5rem] md:rounded-[3rem]">
                 <Image
                   src={piece.img}
                   alt={piece.name}

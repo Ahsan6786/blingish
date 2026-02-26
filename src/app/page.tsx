@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -116,7 +117,7 @@ export default function Home() {
             </div>
 
             <div className="order-1 lg:order-2 relative group">
-              <div className="relative aspect-square md:aspect-square lg:aspect-[3/4] rounded-[5rem] overflow-hidden bg-card/40 border border-white/5 shadow-2xl animate-reveal max-w-[280px] md:max-w-md mx-auto lg:max-w-none">
+              <div className="relative aspect-square md:aspect-square lg:aspect-[3/4] rounded-[2rem] md:rounded-[5rem] overflow-hidden bg-card/40 border border-white/5 shadow-2xl animate-reveal max-w-[280px] md:max-w-md mx-auto lg:max-w-none">
                 <Image 
                   src="/bihar.jpeg" 
                   alt="The Artisan at Work" 
