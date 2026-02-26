@@ -61,7 +61,13 @@ export default function ProductPage() {
     const isAlreadyInCart = existingCart.some((item: any) => item.id === product.id);
 
     if (!isAlreadyInCart) {
-      const newCart = [...existingCart, { ...product, quantity: 1 }];
+      // Preserve the exact image being viewed as the primary cart image
+      const cartItem = {
+        ...product,
+        img: product.images[currentImageIndex],
+        quantity: 1
+      };
+      const newCart = [...existingCart, cartItem];
       localStorage.setItem('blingish-cart', JSON.stringify(newCart));
       toast({
         title: "Added to Collection",

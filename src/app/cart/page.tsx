@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -57,7 +58,8 @@ export default function CartPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
             <div className="lg:col-span-2 space-y-12">
               {cartItems.map((item) => {
-                const imageSrc = item.images?.[0] || item.img || "https://picsum.photos/seed/blingish-fallback/400/400";
+                // Prefer the exact image saved during "Add to Collection"
+                const imageSrc = item.img || (item.images && item.images[0]) || "https://picsum.photos/seed/blingish-fallback/400/400";
                 
                 return (
                   <div key={item.id} className="group flex flex-col md:flex-row bg-card/20 border border-white/5 p-8 rounded-[2rem] hover:border-primary/20 transition-all duration-700">
