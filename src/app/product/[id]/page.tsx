@@ -8,9 +8,11 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight, ShoppingBag, ArrowLeft, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
 const PRODUCTS: Record<string, any> = {
   '03': {
+    id: '03',
     name: 'Nautilus Pearl Studs',
     collection: 'Roseate Dreams',
     price: 'On Inquiry',
@@ -25,6 +27,7 @@ const PRODUCTS: Record<string, any> = {
     ]
   },
   '02': {
+    id: '02',
     name: 'Gold Sun Pendant Necklace',
     collection: 'Verdant Aura',
     price: 'On Inquiry',
@@ -41,8 +44,9 @@ const PRODUCTS: Record<string, any> = {
 
 export default function ProductPage() {
   const { id } = useParams();
-  const product = PRODUCTS[id as string] || PRODUCTS['03']; // Default to 03 for demo
+  const product = PRODUCTS[id as string] || PRODUCTS['03'];
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const { toast } = useToast();
 
   const nextImage = () => {
     setCurrentImageIndex((prev) => (prev + 1) % product.images.length);
@@ -52,17 +56,34 @@ export default function ProductPage() {
     setCurrentImageIndex((prev) => (prev - 1 + product.images.length) % product.images.length);
   };
 
+  const handleAddToCart = () => {
+    const existingCart = JSON.parse(localStorage.getItem('blingish-cart') || '[]');
+    const isAlreadyInCart = existingCart.some((item: any) => item.id === product.id);
+
+    if (!isAlreadyInCart) {
+      const newCart = [...existingCart, { ...product, quantity: 1 }];
+      localStorage.setItem('blingish-cart', JSON.stringify(newCart));
+      toast({
+        title: "Added to Collection",
+        description: `${product.name} has been added to your selection.`,
+      });
+    } else {
+      toast({
+        title: "Already in Collection",
+        description: `${product.name} is already in your cart.`,
+      });
+    }
+  };
+
   return (
     <div className="pt-32 pb-24 min-h-screen bg-background">
       <div className="container mx-auto px-6">
-        {/* Breadcrumbs / Back */}
         <Link href="/collections" className="inline-flex items-center text-[9px] tracking-extreme uppercase text-muted-foreground hover:text-primary transition-colors mb-12 group">
           <ArrowLeft className="w-3 h-3 mr-4 transition-transform group-hover:-translate-x-1" />
           Back to Collection
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-32">
-          {/* Gallery Section */}
           <div className="space-y-8 animate-fade-in-up">
             <div className="relative aspect-square rounded-[3rem] overflow-hidden bg-card/40 border border-white/5">
               <Image
@@ -102,7 +123,6 @@ export default function ProductPage() {
               </div>
             </div>
 
-            {/* Thumbnail Selection */}
             <div className="grid grid-cols-4 gap-4">
               {product.images.map((img: string, i: number) => (
                 <button 
@@ -119,7 +139,6 @@ export default function ProductPage() {
             </div>
           </div>
 
-          {/* Details Section */}
           <div className="flex flex-col animate-fade-in-up [animation-delay:200ms]">
             <span className="text-primary text-[10px] tracking-extreme uppercase mb-6 block">
               {product.collection}
@@ -147,7 +166,6 @@ export default function ProductPage() {
               </div>
             </div>
 
-            {/* Specs Grid */}
             <div className="grid grid-cols-2 gap-y-8 gap-x-12 mb-16 pt-12 border-t border-white/5">
               {product.specs.map((spec: any, i: number) => (
                 <div key={i}>
@@ -157,9 +175,11 @@ export default function ProductPage() {
               ))}
             </div>
 
-            {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 mt-auto">
-              <Button className="flex-1 h-16 tracking-extreme uppercase text-[10px] rounded-full bg-primary hover:bg-primary/80 transition-all duration-700 shadow-[0_0_20px_rgba(48,0,31,0.3)]">
+              <Button 
+                onClick={handleAddToCart}
+                className="flex-1 h-16 tracking-extreme uppercase text-[10px] rounded-full bg-primary hover:bg-primary/80 transition-all duration-700 shadow-[0_0_20px_rgba(48,0,31,0.3)]"
+              >
                 Add to Collection <ShoppingBag className="ml-3 w-4 h-4" />
               </Button>
               <Button variant="outline" className="h-16 px-8 rounded-full border-white/10 hover:bg-white/5">
