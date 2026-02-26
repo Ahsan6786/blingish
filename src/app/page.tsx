@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -49,10 +50,10 @@ export default function Home() {
             "transition-all duration-[1500ms] ease-out transform mb-16",
             showText ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           )}>
-            <p className="text-[8px] md:text-[9px] mb-6 font-light tracking-[0.8em] uppercase text-white/40">
+            <p className="text-xs md:text-sm mb-6 font-light tracking-[0.6em] uppercase text-white/60">
               Atelier Blingish
             </p>
-            <h1 className="text-[11px] md:text-[13px] font-light tracking-[1em] uppercase text-white/80 leading-relaxed max-w-2xl mx-auto">
+            <h1 className="text-4xl md:text-7xl font-light tracking-[0.2em] uppercase text-white leading-tight max-w-4xl mx-auto">
               Timeless Elegance
             </h1>
           </div>
@@ -62,7 +63,7 @@ export default function Home() {
             "transition-all duration-[1200ms] ease-out transform",
             showButton ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-12 scale-95"
           )}>
-            <Button asChild className="rounded-full px-20 h-16 tracking-[0.4em] uppercase text-[9px] bg-primary hover:bg-primary/90 text-white transition-all duration-700 border-none shadow-[0_0_30px_rgba(238,43,108,0.3)]">
+            <Button asChild className="rounded-full px-12 md:px-20 h-16 tracking-[0.4em] uppercase text-xs bg-primary hover:bg-primary/90 text-white transition-all duration-700 border-none shadow-[0_0_30px_rgba(238,43,108,0.3)]">
               <Link href="/collections">Explore Collection</Link>
             </Button>
           </div>
@@ -81,7 +82,7 @@ export default function Home() {
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 brightness-75"
                 />
               </div>
-              <h3 className="text-[9px] tracking-[0.5em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Celestial</h3>
+              <h3 className="text-xs tracking-[0.5em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Celestial</h3>
             </Link>
             <Link href="/collections" className="group block text-center">
               <div className="relative aspect-[4/5] w-full mb-10 overflow-hidden rounded-[4rem] bg-card/40">
@@ -91,7 +92,7 @@ export default function Home() {
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 brightness-75"
                 />
               </div>
-              <h3 className="text-[9px] tracking-[0.5em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Verdant</h3>
+              <h3 className="text-xs tracking-[0.5em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Verdant</h3>
             </Link>
             <Link href="/collections" className="group block text-center">
               <div className="relative aspect-[4/5] w-full mb-10 overflow-hidden rounded-[4rem] bg-card/40">
@@ -101,7 +102,7 @@ export default function Home() {
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 brightness-75"
                 />
               </div>
-              <h3 className="text-[9px] tracking-[0.5em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Roseate</h3>
+              <h3 className="text-xs tracking-[0.5em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Roseate</h3>
             </Link>
           </div>
         </div>
