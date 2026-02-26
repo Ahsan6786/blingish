@@ -59,7 +59,7 @@ export default function Home() {
               Blingish Jewels
             </p>
             <h1 className="text-4xl md:text-7xl font-light tracking-extreme uppercase text-white leading-tight max-w-5xl mx-auto">
-              Artistry <br className="md:hidden" /> In Motion: <br className="hidden md:block" /> A Legacy Defined
+              Elegance <br className="md:hidden" /> Meets <br className="hidden md:block" /> Everyday Shine
             </h1>
           </div>
         </div>
