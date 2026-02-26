@@ -27,11 +27,12 @@ export default function AboutPage() {
           </p>
         </header>
 
-        {/* Narrative Section - The Journey */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center mb-48">
-          <div className="space-y-10 animate-fade-in-up">
+        {/* Narrative Sections - Centered Minimalist */}
+        <div className="max-w-3xl mx-auto space-y-32 mb-48">
+          {/* The Bihar Journey */}
+          <div className="space-y-10 text-center animate-fade-in-up">
             <div className="space-y-4">
-              <div className="flex items-center space-x-4 text-primary">
+              <div className="flex items-center justify-center space-x-4 text-primary">
                 <Sparkles className="w-5 h-5" />
                 <span className="text-[10px] tracking-extreme uppercase">The Karigar's Legacy</span>
               </div>
@@ -46,39 +47,13 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <div className="relative aspect-[4/5] rounded-[2rem] md:rounded-[4rem] overflow-hidden border border-white/5 shadow-2xl">
-            <Image 
-              src="https://picsum.photos/seed/bihar-craft/800/1000" 
-              alt="Artisan at work in Bihar" 
-              fill 
-              className="object-cover brightness-75 hover:scale-105 transition-transform duration-[4000ms]"
-              data-ai-hint="jewelry artisan"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-            <div className="absolute bottom-10 left-10">
-              <span className="text-[10px] tracking-widest text-white/40 uppercase">Pataliputra Traditions</span>
-            </div>
-          </div>
-        </div>
 
-        {/* Narrative Section - The London Chapter */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center mb-48">
-          <div className="relative order-2 lg:order-1 aspect-[4/5] rounded-[2rem] md:rounded-[4rem] overflow-hidden border border-white/5 shadow-2xl">
-            <Image 
-              src="https://picsum.photos/seed/london-atelier/800/1000" 
-              alt="London Atelier" 
-              fill 
-              className="object-cover brightness-75 hover:scale-105 transition-transform duration-[4000ms]"
-              data-ai-hint="luxury office"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-            <div className="absolute bottom-10 left-10">
-              <span className="text-[10px] tracking-widest text-white/40 uppercase">Mayfair, London</span>
-            </div>
-          </div>
-          <div className="order-1 lg:order-2 space-y-10 animate-fade-in-up stagger-1">
+          <div className="h-[1px] w-24 bg-white/5 mx-auto" />
+
+          {/* The London Chapter */}
+          <div className="space-y-10 text-center animate-fade-in-up stagger-1">
             <div className="space-y-4">
-              <div className="flex items-center space-x-4 text-primary">
+              <div className="flex items-center justify-center space-x-4 text-primary">
                 <Anchor className="w-5 h-5" />
                 <span className="text-[10px] tracking-extreme uppercase">Modern Refinement</span>
               </div>
