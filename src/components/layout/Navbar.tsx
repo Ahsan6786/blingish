@@ -34,6 +34,7 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll);
     updateCartCount();
 
+    // Poll for cart changes since we use localStorage
     const interval = setInterval(updateCartCount, 1000);
 
     return () => {
@@ -45,7 +46,7 @@ export default function Navbar() {
   return (
     <nav className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-      isScrolled ? "glass-nav py-4" : "bg-transparent py-8"
+      isScrolled ? "bg-background/95 backdrop-blur-md py-4 border-b border-white/5" : "bg-background py-6 border-b border-white/5"
     )}>
       <div className="container mx-auto px-6 flex items-center justify-between">
         {/* Mobile Menu Trigger */}
@@ -111,26 +112,39 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu Overlay - Fully Opaque */}
       {mounted && mobileMenuOpen && (
-        <div className="fixed inset-0 bg-background z-[60] flex flex-col p-10 animate-in fade-in slide-in-from-top-4">
-          <div className="flex justify-between items-center mb-16">
-            <span className="text-xl font-headline tracking-[0.5em] uppercase text-primary">Blingish</span>
-            <button onClick={() => setMobileMenuOpen(false)}>
-              <X className="w-6 h-6" />
+        <div className="fixed inset-0 bg-background z-[100] flex flex-col p-10 animate-in fade-in duration-300">
+          <div className="flex justify-between items-center mb-20">
+            <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex flex-col">
+              <span className="text-xl font-headline tracking-[0.5em] uppercase text-primary">Blingish</span>
+              <span className="text-[7px] tracking-[0.6em] uppercase font-light text-muted-foreground mt-1">Jewels</span>
+            </Link>
+            <button 
+              onClick={() => setMobileMenuOpen(false)}
+              className="p-2 border border-white/10 rounded-full hover:bg-white/5 transition-colors"
+            >
+              <X className="w-6 h-6 text-foreground" />
             </button>
           </div>
-          <div className="flex flex-col space-y-8">
+          <div className="flex flex-col space-y-10 items-center text-center">
             {navLinks.map((link) => (
               <Link 
                 key={link.name} 
                 href={link.href} 
-                className="text-sm font-light tracking-[0.4em] uppercase"
+                className="text-lg font-light tracking-[0.4em] uppercase text-white/90 hover:text-primary transition-all duration-300"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {link.name}
               </Link>
             ))}
+          </div>
+          
+          <div className="mt-auto pb-10 text-center">
+             <div className="h-[1px] w-12 bg-primary/20 mx-auto mb-8" />
+             <p className="text-[8px] tracking-[0.5em] uppercase text-muted-foreground font-light">
+               The Private Atelier Experience
+             </p>
           </div>
         </div>
       )}

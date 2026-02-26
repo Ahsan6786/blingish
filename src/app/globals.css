@@ -10,7 +10,7 @@
     --card-foreground: 0 0% 98%;
     --popover: 321 35% 4%;
     --popover-foreground: 0 0% 98%;
-    /* Primary color #C38F8F -> HSL(0, 31%, 66%) */
+    /* Exact HEX #C38F8F -> HSL(0, 31%, 66%) */
     --primary: 0 31% 66%;
     --primary-foreground: 0 0% 100%;
     --secondary: 321 20% 10%;
@@ -42,10 +42,11 @@
 }
 
 .glass-nav {
-  @apply bg-background/80 backdrop-blur-md border-b border-white/5;
+  @apply bg-background/95 backdrop-blur-md border-b border-white/5;
 }
 
-button, .button, [role="button"], .rounded-md {
+/* Ensure buttons are consistently rounded as pills */
+button, .button, [role="button"] {
   border-radius: 9999px !important;
 }
 
