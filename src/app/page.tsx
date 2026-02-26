@@ -1,79 +1,107 @@
+"use client";
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 export default function Home() {
+  const [videoEnded, setVideoEnded] = useState(false);
+  const [showText, setShowText] = useState(false);
+  const [showButton, setShowButton] = useState(false);
+
+  const handleVideoEnd = () => {
+    setVideoEnded(true);
+  };
+
+  useEffect(() => {
+    if (videoEnded) {
+      // Staggered entrance for a luxury feel
+      const textTimer = setTimeout(() => setShowText(true), 500);
+      const buttonTimer = setTimeout(() => setShowButton(true), 1500);
+      return () => {
+        clearTimeout(textTimer);
+        clearTimeout(buttonTimer);
+      };
+    }
+  }, [videoEnded]);
+
   return (
-    <div className="flex flex-col w-full min-h-screen bg-background">
-      {/* Hero Section - Video Background */}
-      <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden">
-        {/* Video Background Container */}
+    <div className="flex flex-col w-full min-h-screen bg-background overflow-hidden">
+      <section className="relative h-screen w-full flex flex-col items-center justify-center">
+        {/* Video Background */}
         <div className="absolute inset-0 z-0">
           <video
             src="/a.mov"
             autoPlay
             muted
             playsInline
-            className="w-full h-full object-cover brightness-[0.4]"
+            onEnded={handleVideoEnd}
+            className="w-full h-full object-cover brightness-[0.45]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-transparent to-background" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-background" />
         </div>
         
-        {/* Content Over Video */}
-        <div className="relative z-10 text-center px-6 flex flex-col items-center animate-fade-in-up">
-          <span className="text-[8px] md:text-[9px] mb-3 font-light tracking-[0.6em] uppercase text-white/40">
-            Atelier Blingish
-          </span>
-          <h1 className="text-[11px] md:text-[13px] mb-12 font-light tracking-[0.8em] uppercase text-white/80">
-            Timeless Elegance
-          </h1>
+        {/* Hero Content - Appearing after video ends */}
+        <div className="relative z-10 text-center px-6 flex flex-col items-center">
+          {/* Small Heading & Subtext */}
+          <div className={cn(
+            "transition-all duration-[1500ms] ease-out transform mb-16",
+            showText ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          )}>
+            <p className="text-[8px] md:text-[9px] mb-6 font-light tracking-[0.8em] uppercase text-white/40">
+              Atelier Blingish
+            </p>
+            <h1 className="text-[11px] md:text-[13px] font-light tracking-[1em] uppercase text-white/80 leading-relaxed max-w-2xl mx-auto">
+              Timeless Elegance
+            </h1>
+          </div>
           
-          <div className="flex flex-col md:flex-row gap-4 mt-4 md:mt-8">
-            <Button asChild className="rounded-full px-12 h-12 tracking-[0.3em] uppercase text-[9px] bg-primary hover:bg-primary/90 text-white transition-all duration-500 border-none">
+          {/* Explore Button - Appearing after text */}
+          <div className={cn(
+            "transition-all duration-[1200ms] ease-out transform",
+            showButton ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-12 scale-95"
+          )}>
+            <Button asChild className="rounded-full px-20 h-16 tracking-[0.4em] uppercase text-[9px] bg-primary hover:bg-primary/90 text-white transition-all duration-700 border-none shadow-[0_0_30px_rgba(238,43,108,0.3)]">
               <Link href="/collections">Explore Collection</Link>
-            </Button>
-            <Button asChild variant="outline" className="rounded-full px-12 h-12 tracking-[0.3em] uppercase text-[9px] bg-background/20 backdrop-blur-sm border-white/10 hover:bg-white/5 text-white/60 transition-all duration-500">
-              <Link href="/bespoke">Bespoke Inquiry</Link>
             </Button>
           </div>
         </div>
       </section>
 
-      {/* Ultra Minimalist Featured Section */}
-      <section className="py-32 bg-background border-t border-white/5">
+      {/* Featured Collections Section */}
+      <section className="py-40 bg-background border-t border-white/5">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-24">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-16 lg:gap-32">
             <Link href="/collections" className="group block text-center">
-              <div className="relative aspect-[4/5] w-full mb-8 overflow-hidden rounded-[3rem] bg-card/40">
+              <div className="relative aspect-[4/5] w-full mb-10 overflow-hidden rounded-[4rem] bg-card/40">
                 <img
                   src="https://images.unsplash.com/photo-1605100804567-1ffe942b5cd6?q=80&w=1000"
                   alt="Fine Diamonds"
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 brightness-75"
-                  data-ai-hint="diamond jewelry"
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 brightness-75"
                 />
               </div>
-              <h3 className="text-[9px] tracking-[0.4em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Celestial</h3>
+              <h3 className="text-[9px] tracking-[0.5em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Celestial</h3>
             </Link>
             <Link href="/collections" className="group block text-center">
-              <div className="relative aspect-[4/5] w-full mb-8 overflow-hidden rounded-[3rem] bg-card/40">
+              <div className="relative aspect-[4/5] w-full mb-10 overflow-hidden rounded-[4rem] bg-card/40">
                 <img
                   src="https://images.unsplash.com/photo-1764591576264-ad2e0e4e793c?q=80&w=1000"
                   alt="Emerald Masterpieces"
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 brightness-75"
-                  data-ai-hint="emerald jewelry"
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 brightness-75"
                 />
               </div>
-              <h3 className="text-[9px] tracking-[0.4em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Verdant</h3>
+              <h3 className="text-[9px] tracking-[0.5em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Verdant</h3>
             </Link>
             <Link href="/collections" className="group block text-center">
-              <div className="relative aspect-[4/5] w-full mb-8 overflow-hidden rounded-[3rem] bg-card/40">
+              <div className="relative aspect-[4/5] w-full mb-10 overflow-hidden rounded-[4rem] bg-card/40">
                 <img
                   src="https://images.unsplash.com/photo-1623057896740-99f8c2f090fc?q=80&w=1000"
                   alt="Rose Gold Collection"
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 brightness-75"
-                  data-ai-hint="rose gold"
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 brightness-75"
                 />
               </div>
-              <h3 className="text-[9px] tracking-[0.4em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Roseate</h3>
+              <h3 className="text-[9px] tracking-[0.5em] uppercase font-light text-muted-foreground group-hover:text-primary transition-colors">Roseate</h3>
             </Link>
           </div>
         </div>
