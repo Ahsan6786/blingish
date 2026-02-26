@@ -46,19 +46,10 @@ export default function CartPage() {
   return (
     <div className="pt-48 pb-32 min-h-screen bg-background">
       <div className="container mx-auto px-6">
-        <header className="mb-24 animate-fade-in-up">
-          <span className="text-primary text-[10px] tracking-extreme uppercase mb-4 block">Your Selection</span>
-          <h1 className="text-5xl md:text-7xl mb-8 leading-tight font-light">The Collection</h1>
-          <p className="text-muted-foreground text-sm font-light leading-relaxed max-w-2xl tracking-wide">
-            Review your curated pieces from the Blingish Atelier. Each selection represents a commitment to timeless elegance and artisan heritage.
-          </p>
-        </header>
-
         {cartItems.length > 0 ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
             <div className="lg:col-span-2 space-y-12">
               {cartItems.map((item) => {
-                // Prefer the exact image saved during "Add to Collection"
                 const imageSrc = item.img || (item.images && item.images[0]) || "https://picsum.photos/seed/blingish-fallback/400/400";
                 
                 return (
