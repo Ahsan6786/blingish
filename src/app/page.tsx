@@ -50,10 +50,10 @@ export default function Home() {
             showText ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
           )}>
             <p className="text-[10px] md:text-xs mb-4 font-light tracking-[0.8em] uppercase text-primary animate-pulse">
-              Atelier Blingish
+              Blingish Jewels
             </p>
             <h1 className="text-4xl md:text-7xl font-light tracking-extreme uppercase text-white leading-tight max-w-5xl mx-auto">
-              Artistry <br className="md:hidden" /> In Motion
+              Artistry <br className="md:hidden" /> In Motion: <br className="hidden md:block" /> A Legacy Defined
             </h1>
           </div>
         </div>

@@ -54,7 +54,7 @@ export default function Navbar() {
         {/* Branding - Minimalist Central Logo */}
         <Link href="/" className="flex flex-col items-center shrink-0">
           <span className="text-xl font-headline tracking-[0.5em] uppercase text-primary leading-none">Blingish</span>
-          <span className="text-[7px] tracking-[0.6em] uppercase font-light text-muted-foreground mt-2">Atelier</span>
+          <span className="text-[7px] tracking-[0.6em] uppercase font-light text-muted-foreground mt-2">Jewels</span>
         </Link>
 
         {/* Desktop Nav Links Right */}
