@@ -1,7 +1,9 @@
+
 "use client";
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { ShoppingBag, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -18,9 +20,12 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
   const [mounted, setMounted] = useState(false);
+  const [videoEnded, setVideoEnded] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     setMounted(true);
+    
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
@@ -31,22 +36,34 @@ export default function Navbar() {
       setCartCount(count);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    updateCartCount();
+    const handleVideoEnded = () => {
+      setVideoEnded(true);
+    };
 
-    // Poll for cart changes since we use localStorage
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('blingish-video-ended', handleVideoEnded);
+    
+    updateCartCount();
     const interval = setInterval(updateCartCount, 1000);
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('blingish-video-ended', handleVideoEnded);
       clearInterval(interval);
     };
   }, []);
 
+  // On home page, be transparent until scroll OR video ends.
+  // On other pages, stay opaque as per previous requirement.
+  const isHome = pathname === '/';
+  const isOpaque = !isHome || isScrolled || videoEnded;
+
   return (
     <nav className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-      isScrolled ? "bg-background/95 backdrop-blur-md py-4 border-b border-white/5" : "bg-background py-6 border-b border-white/5"
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-700",
+      isOpaque 
+        ? "bg-background py-4 border-b border-white/5" 
+        : "bg-transparent py-6 border-transparent"
     )}>
       <div className="container mx-auto px-6 flex items-center justify-between">
         {/* Mobile Menu Trigger */}

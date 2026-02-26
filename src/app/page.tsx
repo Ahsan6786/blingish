@@ -15,10 +15,13 @@ export default function Home() {
 
   const handleVideoEnd = () => {
     setVideoEnded(true);
+    window.dispatchEvent(new Event('blingish-video-ended'));
   };
 
   useEffect(() => {
-    const backupTimer = setTimeout(() => setVideoEnded(true), 3000);
+    const backupTimer = setTimeout(() => {
+      if (!videoEnded) handleVideoEnd();
+    }, 8000);
     
     if (videoEnded) {
       const textTimer = setTimeout(() => setShowText(true), 300);
