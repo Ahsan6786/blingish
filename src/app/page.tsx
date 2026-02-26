@@ -6,13 +6,13 @@ import { Button } from '@/components/ui/button';
 export default function Home() {
   return (
     <div className="flex flex-col w-full min-h-screen bg-background">
-      {/* Hero Section - Inspired by the provided layout */}
+      {/* Hero Section - Minimalist with background image */}
       <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden">
-        {/* Background Image Container */}
+        {/* Background Image Container - Looking for /cover.png in public/ */}
         <div className="absolute inset-0 z-0 flex items-center justify-center pt-20">
           <div className="relative w-full h-full max-w-4xl aspect-square md:aspect-video">
             <Image
-              src="/images/cover.png"
+              src="/cover.png"
               alt="Blinkis Atelier Hero"
               fill
               priority
