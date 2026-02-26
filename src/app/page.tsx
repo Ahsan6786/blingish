@@ -10,7 +10,6 @@ import { ArrowRight } from 'lucide-react';
 export default function Home() {
   const [videoEnded, setVideoEnded] = useState(false);
   const [showText, setShowText] = useState(false);
-  const [showButton, setShowButton] = useState(false);
 
   const handleVideoEnd = () => {
     setVideoEnded(true);
@@ -22,10 +21,8 @@ export default function Home() {
     
     if (videoEnded) {
       const textTimer = setTimeout(() => setShowText(true), 300);
-      const buttonTimer = setTimeout(() => setShowButton(true), 1000);
       return () => {
         clearTimeout(textTimer);
-        clearTimeout(buttonTimer);
       };
     }
     return () => clearTimeout(backupTimer);
@@ -49,7 +46,7 @@ export default function Home() {
         
         <div className="relative z-10 text-center px-6 flex flex-col items-center">
           <div className={cn(
-            "transition-all duration-[2000ms] ease-out transform mb-8",
+            "transition-all duration-[2000ms] ease-out transform",
             showText ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
           )}>
             <p className="text-[10px] md:text-xs mb-4 font-light tracking-[0.8em] uppercase text-primary animate-pulse">
@@ -59,17 +56,6 @@ export default function Home() {
               Artistry <br className="md:hidden" /> In Motion
             </h1>
           </div>
-          
-          <div className={cn(
-            "transition-all duration-[1500ms] ease-out delay-500 transform",
-            showButton ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-12 scale-95"
-          )}>
-            <Button asChild className="rounded-full px-12 h-16 tracking-extreme uppercase text-[10px] bg-primary hover:bg-white hover:text-black transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(48,0,31,0.4)]">
-              <Link href="/collections">
-                Explore the Collection <ArrowRight className="ml-2 w-3 h-3" />
-              </Link>
-            </Button>
-          </div>
         </div>
 
         {/* Floating Scroll Indicator */}
@@ -78,7 +64,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The Story Section - Reduced Text, More Visuals */}
+      {/* Transition CTA Section */}
+      <section className="py-24 bg-background flex flex-col items-center justify-center border-b border-white/5">
+        <div className="container mx-auto px-6 text-center animate-fade-in-up">
+          <p className="text-[10px] tracking-extreme uppercase text-muted-foreground mb-12">Curated Masterpieces</p>
+          <Button asChild className="rounded-full px-16 h-20 tracking-extreme uppercase text-[11px] bg-primary hover:bg-white hover:text-black transition-all duration-700 border border-white/10 shadow-[0_0_50px_rgba(255,102,196,0.2)]">
+            <Link href="/collections">
+              Explore the Collection <ArrowRight className="ml-3 w-4 h-4" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
+      {/* The Story Section */}
       <section className="py-32 md:py-64 bg-background relative overflow-hidden">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
