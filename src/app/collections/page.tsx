@@ -25,13 +25,6 @@ export default function CollectionsPage() {
       collection: 'Roseate Dreams',
       price: 'On Inquiry',
       img: '/3.png',
-    },
-    {
-      id: '04',
-      name: 'Veridian Band',
-      collection: 'Heritage Series',
-      price: 'On Inquiry',
-      img: '/4.png',
     }
   ];
 
@@ -48,7 +41,7 @@ export default function CollectionsPage() {
           </p>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-32">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-32">
           {pieces.map((piece) => (
             <Link href={`/product/${piece.id}`} key={piece.id} className="group cursor-pointer">
               <div className="relative aspect-[4/5] overflow-hidden bg-card mb-10 rounded-[1.5rem] md:rounded-[3rem]">
@@ -66,11 +59,11 @@ export default function CollectionsPage() {
                 </div>
               </div>
               
-              <div className="flex flex-col items-center text-center">
+              <div className="flex flex-col items-center text-center px-4">
                 <span className="text-[9px] tracking-[0.5em] uppercase text-primary/60 mb-4">
                   {piece.collection}
                 </span>
-                <h2 className="text-xl font-light tracking-[0.3em] uppercase mb-4 transition-colors group-hover:text-primary">
+                <h2 className="text-lg font-light tracking-[0.3em] uppercase mb-4 transition-colors group-hover:text-primary">
                   {piece.name}
                 </h2>
                 <p className="text-[10px] tracking-[0.4em] text-muted-foreground font-light mb-8">
@@ -81,19 +74,6 @@ export default function CollectionsPage() {
             </Link>
           ))}
         </div>
-
-        <section className="mt-64 pt-32 border-t border-white/5 text-center">
-          <p className="text-[9px] tracking-[0.5em] uppercase text-muted-foreground mb-12">
-            Looking for something unique?
-          </p>
-          <Link 
-            href="/bespoke"
-            className="text-[10px] font-light tracking-[0.4em] uppercase hover:text-primary transition-colors inline-flex items-center group"
-          >
-            Start a Bespoke Journey
-            <span className="ml-6 w-16 h-[1px] bg-white/20 group-hover:w-24 group-hover:bg-primary transition-all duration-700" />
-          </Link>
-        </section>
       </div>
     </div>
   );
