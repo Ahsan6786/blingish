@@ -22,7 +22,7 @@ export default function Home() {
         </div>
         
         <div className="relative z-10 text-center px-6 flex flex-col items-center animate-fade-in-up">
-          <h1 className="text-[7px] mb-12 font-light tracking-[0.7em] uppercase text-white/50">
+          <h1 className="text-[6px] mb-12 font-light tracking-[0.8em] uppercase text-white/40">
             Timeless Elegance
           </h1>
           <Button asChild variant="outline" className="rounded-full px-10 h-11 tracking-[0.4em] uppercase text-[7px] bg-transparent border-white/10 hover:bg-white/5 text-white/70 transition-all duration-700">

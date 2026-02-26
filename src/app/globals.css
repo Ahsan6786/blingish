@@ -46,7 +46,7 @@
 }
 
 /* Force buttons to be fully rounded for luxury feel */
-button, .button {
+button, .button, [role="button"] {
   @apply rounded-full !important;
 }
 
