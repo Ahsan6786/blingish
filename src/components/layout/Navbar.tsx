@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -5,25 +6,43 @@ import { useState, useEffect } from 'react';
 import { ShoppingBag, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+const navLinks = [
+  { name: 'Home', href: '/' },
+  { name: 'Collections', href: '/collections' },
+  { name: 'Bespoke', href: '/bespoke' },
+  { name: 'About', href: '/about' },
+  { name: 'Concierge', href: '/contact' },
+];
+
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
-  const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Collections', href: '/collections' },
-    { name: 'Bespoke', href: '/bespoke' },
-    { name: 'About', href: '/about' },
-    { name: 'Concierge', href: '/contact' },
-  ];
+    const updateCartCount = () => {
+      const savedCart = JSON.parse(localStorage.getItem('blingish-cart') || '[]');
+      const count = savedCart.reduce((acc: number, item: any) => acc + (item.quantity || 1), 0);
+      setCartCount(count);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    updateCartCount();
+
+    // Small interval to sync cart across simple local storage updates
+    const interval = setInterval(updateCartCount, 1000);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      clearInterval(interval);
+    };
+  }, []);
 
   return (
     <nav className={cn(
@@ -70,16 +89,26 @@ export default function Navbar() {
             </Link>
           ))}
           <div className="flex items-center ml-4 border-l border-white/10 pl-10">
-            <Link href="/cart">
+            <Link href="/cart" className="relative">
               <ShoppingBag className="w-4 h-4 text-white/70 hover:text-primary transition-colors" />
+              {mounted && cartCount > 0 && (
+                <span className="absolute -top-2 -right-2 bg-primary text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center animate-in zoom-in">
+                  {cartCount}
+                </span>
+              )}
             </Link>
           </div>
         </div>
 
         {/* Mobile Bag Icon */}
         <div className="lg:hidden">
-          <Link href="/cart">
+          <Link href="/cart" className="relative">
             <ShoppingBag className="w-5 h-5" />
+            {mounted && cartCount > 0 && (
+              <span className="absolute -top-2 -right-2 bg-primary text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center">
+                {cartCount}
+              </span>
+            )}
           </Link>
         </div>
       </div>
