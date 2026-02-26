@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Sparkles, Anchor } from 'lucide-react';
+import { ArrowRight, Sparkles, Anchor, Instagram } from 'lucide-react';
 
 export default function AboutPage() {
+  const instagramUrl = "https://www.instagram.com/blingish_jewels_?igsh=YXUxNjUyemUxZ2x4";
+
   return (
     <div className="pt-48 pb-32 bg-background min-h-screen">
       <div className="container mx-auto px-6">
@@ -84,18 +86,27 @@ export default function AboutPage() {
         </section>
 
         <section className="text-center animate-fade-in-up">
-          <p className="text-[10px] tracking-extreme uppercase text-muted-foreground mb-8">Ready to find your piece?</p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <Button asChild className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] bg-primary hover:bg-primary/90 transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(153,3,75,0.4)]">
-              <Link href="/collections">
-                Explore the Collection <ArrowRight className="ml-3 w-4 h-4" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] border-white/10 hover:bg-white/5 transition-all duration-700">
-              <Link href="/contact">
-                Contact Concierge
-              </Link>
-            </Button>
+          <p className="text-[10px] tracking-extreme uppercase text-muted-foreground mb-8">Connect with our Atelier</p>
+          <div className="flex flex-col items-center justify-center gap-8">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <Button asChild className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] bg-primary hover:bg-primary/90 transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(153,3,75,0.4)]">
+                <Link href="/collections">
+                  Explore the Collection <ArrowRight className="ml-3 w-4 h-4" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] border-white/10 hover:bg-white/5 transition-all duration-700">
+                <Link href="/contact">
+                  Contact Concierge
+                </Link>
+              </Button>
+            </div>
+            <Link 
+              href={instagramUrl} 
+              target="_blank"
+              className="flex items-center gap-2 text-[10px] tracking-extreme uppercase text-muted-foreground hover:text-primary transition-colors"
+            >
+              <Instagram className="w-4 h-4" /> Join our journal @blingish_jewels_
+            </Link>
           </div>
         </section>
       </div>

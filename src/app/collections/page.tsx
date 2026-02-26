@@ -4,19 +4,19 @@ import Link from 'next/link';
 export default function CollectionsPage() {
   const pieces = [
     {
+      id: '03',
+      name: 'Nautilus Pearl Studs',
+      collection: 'Roseate Dreams',
+      price: 'On Inquiry',
+      img: '/3.png',
+    },
+    {
       id: '02',
       name: 'Gold Sun Pendant Necklace',
       collection: 'Verdant Aura',
       price: 'On Inquiry',
       img: '/2.png',
       imageClass: 'object-center scale-100',
-    },
-    {
-      id: '03',
-      name: 'Nautilus Pearl Studs',
-      collection: 'Roseate Dreams',
-      price: 'On Inquiry',
-      img: '/3.png',
     }
   ];
 

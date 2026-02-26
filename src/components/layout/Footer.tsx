@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { Instagram, Facebook, Twitter, Mail } from 'lucide-react';
 
 export default function Footer() {
+  const instagramUrl = "https://www.instagram.com/blingish_jewels_?igsh=YXUxNjUyemUxZ2x4";
+
   return (
     <footer className="bg-background border-t border-white/5 pt-20 pb-12">
       <div className="container mx-auto px-6">
@@ -16,13 +18,13 @@ export default function Footer() {
               Curating high-end jewelry and bespoke artisan designs for the discerning connoisseur since 2012.
             </p>
             <div className="flex items-center space-x-4">
-              <Link href="#" className="p-2 border border-white/10 hover:border-primary transition-colors">
+              <Link href={instagramUrl} target="_blank" className="p-2 border border-white/10 hover:border-primary transition-colors text-white/70 hover:text-primary">
                 <Instagram className="w-4 h-4" />
               </Link>
-              <Link href="#" className="p-2 border border-white/10 hover:border-primary transition-colors">
+              <Link href="#" className="p-2 border border-white/10 hover:border-primary transition-colors text-white/70 hover:text-primary">
                 <Facebook className="w-4 h-4" />
               </Link>
-              <Link href="#" className="p-2 border border-white/10 hover:border-primary transition-colors">
+              <Link href="#" className="p-2 border border-white/10 hover:border-primary transition-colors text-white/70 hover:text-primary">
                 <Twitter className="w-4 h-4" />
               </Link>
             </div>
@@ -75,11 +77,6 @@ export default function Footer() {
           <p className="text-muted-foreground text-[10px] tracking-luxury uppercase">
             &copy; {new Date().getFullYear()} Blingish Jewels. All rights reserved.
           </p>
-          <div className="flex items-center space-x-6">
-            <span className="text-[10px] tracking-luxury uppercase text-muted-foreground/50">Paris</span>
-            <span className="text-[10px] tracking-luxury uppercase text-muted-foreground/50">New York</span>
-            <span className="text-[10px] tracking-luxury uppercase text-muted-foreground/50">London</span>
-          </div>
         </div>
       </div>
     </footer>

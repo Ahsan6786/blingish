@@ -5,11 +5,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Instagram } from 'lucide-react';
 
 export default function Home() {
   const [videoEnded, setVideoEnded] = useState(false);
   const [showText, setShowText] = useState(false);
+  const instagramUrl = "https://www.instagram.com/blingish_jewels_?igsh=YXUxNjUyemUxZ2x4";
 
   const handleVideoEnd = () => {
     setVideoEnded(true);
@@ -69,11 +70,20 @@ export default function Home() {
       <section className="py-24 bg-background/50 backdrop-blur-sm flex flex-col items-center justify-center border-b border-white/5 relative z-10">
         <div className="container mx-auto px-6 text-center animate-fade-in-up">
           <p className="text-[10px] tracking-extreme uppercase text-muted-foreground mb-12">Curated Masterpieces</p>
-          <Button asChild className="rounded-full px-8 h-12 tracking-extreme uppercase text-[9px] bg-primary hover:bg-primary/90 transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(153,3,75,0.4)]">
-            <Link href="/collections">
-              Explore the Collection <ArrowRight className="ml-3 w-3 h-3" />
+          <div className="flex flex-col items-center gap-8">
+            <Button asChild className="rounded-full px-8 h-12 tracking-extreme uppercase text-[9px] bg-primary hover:bg-primary/90 transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(153,3,75,0.4)]">
+              <Link href="/collections">
+                Explore the Collection <ArrowRight className="ml-3 w-3 h-3" />
+              </Link>
+            </Button>
+            <Link 
+              href={instagramUrl} 
+              target="_blank"
+              className="flex items-center gap-2 text-[10px] tracking-extreme uppercase text-muted-foreground hover:text-primary transition-colors"
+            >
+              <Instagram className="w-4 h-4" /> Follow @blingish_jewels_
             </Link>
-          </Button>
+          </div>
         </div>
       </section>
 
