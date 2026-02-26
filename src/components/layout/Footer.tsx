@@ -35,7 +35,6 @@ export default function Footer() {
             <h4 className="text-sm tracking-luxury uppercase">The Atelier</h4>
             <div className="flex flex-col space-y-3">
               <Link href="/collections" className="text-muted-foreground hover:text-primary text-sm font-light transition-colors">Collections</Link>
-              <Link href="/bespoke" className="text-muted-foreground hover:text-primary text-sm font-light transition-colors">Bespoke Services</Link>
               <Link href="/about" className="text-muted-foreground hover:text-primary text-sm font-light transition-colors">Our Story</Link>
               <Link href="/care" className="text-muted-foreground hover:text-primary text-sm font-light transition-colors">Jewelry Care</Link>
             </div>
@@ -74,7 +73,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 space-y-4 md:space-y-0">
-          <p className="text-muted-foreground text-[10px] tracking-luxury uppercase">
+          <p className="text-muted-foreground text-[10px] tracking-luxury uppercase text-center w-full md:text-left md:w-auto">
             &copy; {new Date().getFullYear()} Blingish Jewels. All rights reserved.
           </p>
         </div>
