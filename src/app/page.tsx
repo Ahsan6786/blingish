@@ -77,7 +77,7 @@ export default function Home() {
             <Link href="/collections" className="group block text-center max-w-[220px] mx-auto w-full">
               <div className="relative aspect-[4/5] w-full mb-6 overflow-hidden rounded-[2.5rem] bg-card/40 border border-white/5">
                 <video
-                  src="/2.mp4"
+                  src="/2.MP4"
                   autoPlay
                   muted
                   loop
