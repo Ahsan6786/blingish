@@ -69,7 +69,12 @@ export default function ProductPage() {
                 src={product.images[currentImageIndex]}
                 alt={product.name}
                 fill
-                className="object-cover transition-all duration-1000"
+                className={cn(
+                  "transition-all duration-1000",
+                  product.images[currentImageIndex].includes('3.1') 
+                    ? "object-contain p-12 scale-95" 
+                    : "object-cover"
+                )}
               />
               
               {product.images.length > 1 && (
@@ -84,7 +89,7 @@ export default function ProductPage() {
               )}
 
               <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex space-x-2">
-                {product.images.map((_, i) => (
+                {product.images.map((_, i: number) => (
                   <button 
                     key={i} 
                     onClick={() => setCurrentImageIndex(i)}
