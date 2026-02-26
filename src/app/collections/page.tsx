@@ -12,15 +12,15 @@ export default function CollectionsPage() {
     },
     {
       id: '02',
-      name: 'Ethereal Pendant',
+      name: 'Gold Sun Pendant Necklace',
       collection: 'Verdant Aura',
       price: 'On Inquiry',
       img: '/2.png',
-      imageClass: 'object-top translate-y-8 scale-110', // Shifted down and slightly scaled for better framing
+      imageClass: 'object-top translate-y-2 scale-110', // Adjusted upwards from the previous lower position
     },
     {
       id: '03',
-      name: 'Auric Drops',
+      name: 'Nautilus Pearl Studs',
       collection: 'Roseate Dreams',
       price: 'On Inquiry',
       img: '/3.png',
