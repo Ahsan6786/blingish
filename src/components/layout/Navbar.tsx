@@ -10,7 +10,6 @@ import { cn } from '@/lib/utils';
 const navLinks = [
   { name: 'Home', href: '/' },
   { name: 'Collections', href: '/collections' },
-  { name: 'Bespoke', href: '/bespoke' },
   { name: 'About', href: '/about' },
   { name: 'Concierge', href: '/contact' },
 ];
@@ -54,7 +53,6 @@ export default function Navbar() {
   }, []);
 
   // On home page, be transparent until scroll OR video ends.
-  // On other pages, stay opaque as per previous requirement.
   const isHome = pathname === '/';
   const isOpaque = !isHome || isScrolled || videoEnded;
 
