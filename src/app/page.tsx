@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -17,7 +16,6 @@ export default function Home() {
   };
 
   useEffect(() => {
-    // For local testing if video doesn't end or auto-play
     const backupTimer = setTimeout(() => setVideoEnded(true), 3000);
     
     if (videoEnded) {
@@ -31,13 +29,11 @@ export default function Home() {
 
   return (
     <div className="flex flex-col w-full min-h-screen bg-background overflow-hidden relative">
-      {/* Background Atmosphere */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 blur-[180px] rounded-full mix-blend-screen -translate-y-1/2 translate-x-1/4" />
         <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-primary/3 blur-[150px] rounded-full mix-blend-screen translate-y-1/4 -translate-x-1/4" />
       </div>
 
-      {/* Hero Section */}
       <section className="relative h-screen w-full flex flex-col items-center justify-center z-10">
         <div className="absolute inset-0 z-0">
           <video
@@ -65,17 +61,15 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Floating Scroll Indicator */}
         <div className="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
           <div className="w-[1px] h-12 bg-gradient-to-b from-white to-transparent" />
         </div>
       </section>
 
-      {/* Transition CTA Section */}
       <section className="py-24 bg-background/50 backdrop-blur-sm flex flex-col items-center justify-center border-b border-white/5 relative z-10">
         <div className="container mx-auto px-6 text-center animate-fade-in-up">
           <p className="text-[10px] tracking-extreme uppercase text-muted-foreground mb-12">Curated Masterpieces</p>
-          <Button asChild className="rounded-full px-8 h-12 tracking-extreme uppercase text-[9px] bg-[#30001F] hover:bg-white hover:text-black transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(48,0,31,0.6)]">
+          <Button asChild className="rounded-full px-8 h-12 tracking-extreme uppercase text-[9px] bg-primary hover:bg-primary/90 transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(153,3,75,0.4)]">
             <Link href="/collections">
               Explore the Collection <ArrowRight className="ml-3 w-3 h-3" />
             </Link>
@@ -83,7 +77,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The Story Section */}
       <section className="py-32 md:py-64 bg-transparent relative overflow-hidden z-10">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
@@ -128,7 +121,6 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-80" />
               </div>
               
-              {/* Floating Decorative Card */}
               <div className="absolute -bottom-10 -left-10 bg-card/60 backdrop-blur-xl border border-white/10 p-8 rounded-[2rem] max-w-[240px] hidden md:block animate-float">
                 <p className="text-[9px] tracking-extreme uppercase text-primary mb-2"> बिहार / Bihar</p>
                 <p className="text-xs font-light text-white/80 leading-relaxed italic">The rhythm of the Ganges translated into intricate gold filigree.</p>
@@ -138,11 +130,9 @@ export default function Home() {
           </div>
         </div>
         
-        {/* Decorative Elements Sectional */}
         <div className="absolute top-1/4 -left-48 w-96 h-96 bg-primary/10 blur-[150px] rounded-full pointer-events-none animate-pulse" />
       </section>
 
-      {/* Subtle CTA Section */}
       <section className="pb-40 text-center relative z-10">
          <div className="container mx-auto px-6">
             <div className="h-[1px] w-32 bg-primary/20 mx-auto mb-16" />
@@ -150,7 +140,7 @@ export default function Home() {
             <h2 className="text-2xl md:text-5xl font-light tracking-luxury mb-16">
               Discover Your Signature Piece
             </h2>
-            <Button asChild className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] bg-[#30001F] hover:bg-white hover:text-black transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(48,0,31,0.4)]">
+            <Button asChild className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] bg-primary hover:bg-primary/90 transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(153,3,75,0.4)]">
               <Link href="/collections">
                 Explore the Collection <ArrowRight className="ml-3 w-4 h-4" />
               </Link>

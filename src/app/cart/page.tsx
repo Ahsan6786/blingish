@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -97,7 +96,7 @@ export default function CartPage() {
             </div>
 
             <div className="lg:col-span-1">
-              <div className="sticky top-32 bg-[#30001F]/20 backdrop-blur-xl border border-white/10 p-10 rounded-[2.5rem] shadow-[0_0_50px_rgba(48,0,31,0.2)]">
+              <div className="sticky top-32 bg-primary/5 backdrop-blur-xl border border-white/10 p-10 rounded-[2.5rem] shadow-[0_0_50px_rgba(153,3,75,0.1)]">
                 <h2 className="text-xl mb-8 tracking-luxury uppercase font-light">Summary</h2>
                 <div className="space-y-6 mb-10">
                   <div className="flex justify-between text-[10px] tracking-extreme uppercase text-muted-foreground">
@@ -115,7 +114,7 @@ export default function CartPage() {
                   </div>
                 </div>
                 
-                <Button className="w-full h-16 tracking-extreme uppercase text-[10px] bg-primary hover:bg-primary/80 transition-all duration-700 rounded-full">
+                <Button className="w-full h-16 tracking-extreme uppercase text-[10px] bg-primary hover:bg-primary/90 transition-all duration-700 rounded-full">
                   Proceed to Inquiry <ArrowRight className="ml-3 w-4 h-4" />
                 </Button>
                 <p className="text-[8px] tracking-[0.3em] uppercase text-muted-foreground/60 text-center mt-6 leading-relaxed">

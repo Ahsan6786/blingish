@@ -1,14 +1,12 @@
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Sparkles, MapPin, Anchor } from 'lucide-react';
+import { ArrowRight, Sparkles, Anchor } from 'lucide-react';
 
 export default function AboutPage() {
   return (
     <div className="pt-48 pb-32 bg-background min-h-screen">
       <div className="container mx-auto px-6">
-        {/* Header Section */}
         <header className="max-w-4xl mx-auto text-center mb-32 animate-fade-in-up">
           <div className="relative w-32 h-32 mx-auto mb-12">
             <Image 
@@ -27,9 +25,7 @@ export default function AboutPage() {
           </p>
         </header>
 
-        {/* Narrative Sections - Centered Minimalist */}
         <div className="max-w-3xl mx-auto space-y-32 mb-48">
-          {/* The Bihar Journey */}
           <div className="space-y-10 text-center animate-fade-in-up">
             <div className="space-y-4">
               <div className="flex items-center justify-center space-x-4 text-primary">
@@ -50,7 +46,6 @@ export default function AboutPage() {
 
           <div className="h-[1px] w-24 bg-white/5 mx-auto" />
 
-          {/* The London Chapter */}
           <div className="space-y-10 text-center animate-fade-in-up stagger-1">
             <div className="space-y-4">
               <div className="flex items-center justify-center space-x-4 text-primary">
@@ -70,7 +65,6 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Philosophy Section */}
         <section className="py-24 border-y border-white/5 text-center mb-48">
           <h3 className="text-[10px] tracking-extreme uppercase text-primary mb-12">Our Philosophy</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
@@ -89,11 +83,10 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* CTA Section */}
         <section className="text-center animate-fade-in-up">
           <p className="text-[10px] tracking-extreme uppercase text-muted-foreground mb-8">Ready to find your piece?</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <Button asChild className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] bg-[#30001F] hover:bg-white hover:text-black transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(48,0,31,0.4)]">
+            <Button asChild className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] bg-primary hover:bg-primary/90 transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(153,3,75,0.4)]">
               <Link href="/collections">
                 Explore the Collection <ArrowRight className="ml-3 w-4 h-4" />
               </Link>
