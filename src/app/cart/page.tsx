@@ -56,43 +56,48 @@ export default function CartPage() {
         {cartItems.length > 0 ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
             <div className="lg:col-span-2 space-y-12">
-              {cartItems.map((item) => (
-                <div key={item.id} className="group flex flex-col md:flex-row bg-card/20 border border-white/5 p-8 rounded-[2rem] hover:border-primary/20 transition-all duration-700">
-                  <div className="relative w-full md:w-48 aspect-square mb-6 md:mb-0 overflow-hidden rounded-[1.5rem] bg-muted shrink-0">
-                    <Image
-                      src={item.images?.[0] || item.img}
-                      alt={item.name}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  
-                  <div className="md:ml-10 flex-grow flex flex-col justify-center">
-                    <span className="text-[9px] tracking-extreme uppercase text-primary/60 mb-2">{item.collection}</span>
-                    <h3 className="text-2xl mb-2 font-light tracking-luxury uppercase">{item.name}</h3>
-                    <p className="text-muted-foreground text-xs font-light tracking-widest mb-6">{item.price}</p>
+              {cartItems.map((item) => {
+                const imageSrc = item.images?.[0] || item.img || "https://picsum.photos/seed/blingish-fallback/400/400";
+                
+                return (
+                  <div key={item.id} className="group flex flex-col md:flex-row bg-card/20 border border-white/5 p-8 rounded-[2rem] hover:border-primary/20 transition-all duration-700">
+                    <div className="relative w-full md:w-48 aspect-square mb-6 md:mb-0 overflow-hidden rounded-[1.5rem] bg-muted shrink-0">
+                      <Image
+                        src={imageSrc}
+                        alt={item.name || "Jewelry Piece"}
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        data-ai-hint="jewelry piece"
+                      />
+                    </div>
                     
-                    <div className="flex items-center justify-between mt-auto">
-                      <div className="flex items-center space-x-6 bg-background/50 rounded-full px-6 py-2 border border-white/5">
-                        <button onClick={() => updateQuantity(item.id, -1)} className="text-muted-foreground hover:text-primary transition-colors">
-                          <Minus className="w-3 h-3" />
-                        </button>
-                        <span className="text-xs font-light w-4 text-center">{item.quantity || 1}</span>
-                        <button onClick={() => updateQuantity(item.id, 1)} className="text-muted-foreground hover:text-primary transition-colors">
-                          <Plus className="w-3 h-3" />
+                    <div className="md:ml-10 flex-grow flex flex-col justify-center">
+                      <span className="text-[9px] tracking-extreme uppercase text-primary/60 mb-2">{item.collection}</span>
+                      <h3 className="text-2xl mb-2 font-light tracking-luxury uppercase">{item.name}</h3>
+                      <p className="text-muted-foreground text-xs font-light tracking-widest mb-6">{item.price}</p>
+                      
+                      <div className="flex items-center justify-between mt-auto">
+                        <div className="flex items-center space-x-6 bg-background/50 rounded-full px-6 py-2 border border-white/5">
+                          <button onClick={() => updateQuantity(item.id, -1)} className="text-muted-foreground hover:text-primary transition-colors">
+                            <Minus className="w-3 h-3" />
+                          </button>
+                          <span className="text-xs font-light w-4 text-center">{item.quantity || 1}</span>
+                          <button onClick={() => updateQuantity(item.id, 1)} className="text-muted-foreground hover:text-primary transition-colors">
+                            <Plus className="w-3 h-3" />
+                          </button>
+                        </div>
+                        
+                        <button 
+                          onClick={() => removeFromCart(item.id)}
+                          className="text-muted-foreground hover:text-destructive transition-all duration-300 flex items-center text-[9px] tracking-extreme uppercase"
+                        >
+                          Remove <Trash2 className="ml-2 w-3 h-3" />
                         </button>
                       </div>
-                      
-                      <button 
-                        onClick={() => removeFromCart(item.id)}
-                        className="text-muted-foreground hover:text-destructive transition-all duration-300 flex items-center text-[9px] tracking-extreme uppercase"
-                      >
-                        Remove <Trash2 className="ml-2 w-3 h-3" />
-                      </button>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="lg:col-span-1">
