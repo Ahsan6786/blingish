@@ -1,29 +1,25 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
 export default function Home() {
   return (
     <div className="flex flex-col w-full min-h-screen bg-background">
-      {/* Hero Section - Minimalist with background image */}
+      {/* Hero Section - Video Background */}
       <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden">
-        {/* Background Image Container - Looking for /cover.png in public/ */}
-        <div className="absolute inset-0 z-0 flex items-end justify-center pt-20">
-          <div className="relative w-full h-[85%] md:h-full max-w-5xl aspect-square md:aspect-video">
-            <Image
-              src="/cover.png"
-              alt="Blingish Atelier Hero"
-              fill
-              priority
-              unoptimized
-              className="object-contain object-bottom brightness-75 transition-opacity duration-1000"
-            />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background/90" />
+        {/* Video Background Container */}
+        <div className="absolute inset-0 z-0">
+          <video
+            src="/a.mov"
+            autoPlay
+            muted
+            playsInline
+            className="w-full h-full object-cover brightness-[0.4]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-transparent to-background" />
         </div>
         
-        {/* Content Over Image */}
-        <div className="relative z-10 text-center px-6 flex flex-col items-center animate-fade-in-up -translate-y-24 md:translate-y-0">
+        {/* Content Over Video */}
+        <div className="relative z-10 text-center px-6 flex flex-col items-center animate-fade-in-up">
           <span className="text-[8px] md:text-[9px] mb-3 font-light tracking-[0.6em] uppercase text-white/40">
             Atelier Blingish
           </span>
@@ -48,11 +44,10 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-24">
             <Link href="/collections" className="group block text-center">
               <div className="relative aspect-[4/5] w-full mb-8 overflow-hidden rounded-[3rem] bg-card/40">
-                <Image
+                <img
                   src="https://images.unsplash.com/photo-1605100804567-1ffe942b5cd6?q=80&w=1000"
                   alt="Fine Diamonds"
-                  fill
-                  className="object-cover transition-transform duration-1000 group-hover:scale-105 brightness-75"
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 brightness-75"
                   data-ai-hint="diamond jewelry"
                 />
               </div>
@@ -60,11 +55,10 @@ export default function Home() {
             </Link>
             <Link href="/collections" className="group block text-center">
               <div className="relative aspect-[4/5] w-full mb-8 overflow-hidden rounded-[3rem] bg-card/40">
-                <Image
+                <img
                   src="https://images.unsplash.com/photo-1764591576264-ad2e0e4e793c?q=80&w=1000"
                   alt="Emerald Masterpieces"
-                  fill
-                  className="object-cover transition-transform duration-1000 group-hover:scale-105 brightness-75"
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 brightness-75"
                   data-ai-hint="emerald jewelry"
                 />
               </div>
@@ -72,11 +66,10 @@ export default function Home() {
             </Link>
             <Link href="/collections" className="group block text-center">
               <div className="relative aspect-[4/5] w-full mb-8 overflow-hidden rounded-[3rem] bg-card/40">
-                <Image
+                <img
                   src="https://images.unsplash.com/photo-1623057896740-99f8c2f090fc?q=80&w=1000"
                   alt="Rose Gold Collection"
-                  fill
-                  className="object-cover transition-transform duration-1000 group-hover:scale-105 brightness-75"
+                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 brightness-75"
                   data-ai-hint="rose gold"
                 />
               </div>
