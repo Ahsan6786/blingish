@@ -47,13 +47,13 @@ export default function Home() {
         <div className="relative z-10 text-center px-6 flex flex-col items-center">
           {/* Small Heading & Subtext */}
           <div className={cn(
-            "transition-all duration-[1500ms] ease-out transform mb-16",
+            "transition-all duration-[1500ms] ease-out transform mb-12",
             showText ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           )}>
             <p className="text-xs md:text-sm mb-6 font-light tracking-[0.6em] uppercase text-white/60">
               Atelier Blingish
             </p>
-            <h1 className="text-4xl md:text-7xl font-light tracking-[0.2em] uppercase text-white leading-tight max-w-4xl mx-auto">
+            <h1 className="text-3xl md:text-6xl font-light tracking-[0.2em] uppercase text-white leading-tight max-w-4xl mx-auto">
               Timeless Elegance
             </h1>
           </div>
@@ -63,7 +63,7 @@ export default function Home() {
             "transition-all duration-[1200ms] ease-out transform",
             showButton ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-12 scale-95"
           )}>
-            <Button asChild className="rounded-full px-12 md:px-20 h-16 tracking-[0.4em] uppercase text-xs bg-primary hover:bg-primary/90 text-white transition-all duration-700 border-none shadow-[0_0_30px_rgba(238,43,108,0.3)]">
+            <Button asChild className="rounded-full px-10 md:px-14 h-14 tracking-[0.4em] uppercase text-[10px] bg-primary hover:bg-primary/80 text-white transition-all duration-700 border border-white/10 shadow-[0_0_20px_rgba(48,0,31,0.5)]">
               <Link href="/collections">Explore Collection</Link>
             </Button>
           </div>
