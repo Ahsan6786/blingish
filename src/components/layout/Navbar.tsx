@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -35,7 +34,6 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll);
     updateCartCount();
 
-    // Small interval to sync cart across simple local storage updates
     const interval = setInterval(updateCartCount, 1000);
 
     return () => {
@@ -114,7 +112,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu Overlay */}
-      {mobileMenuOpen && (
+      {mounted && mobileMenuOpen && (
         <div className="fixed inset-0 bg-background z-[60] flex flex-col p-10 animate-in fade-in slide-in-from-top-4">
           <div className="flex justify-between items-center mb-16">
             <span className="text-xl font-headline tracking-[0.5em] uppercase text-primary">Blingish</span>

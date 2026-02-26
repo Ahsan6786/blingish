@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -11,9 +10,11 @@ import { useToast } from '@/hooks/use-toast';
 export default function CartPage() {
   const [cartItems, setCartItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [mounted, setMounted] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
+    setMounted(true);
     const savedCart = JSON.parse(localStorage.getItem('blingish-cart') || '[]');
     setCartItems(savedCart);
     setLoading(false);
@@ -61,7 +62,7 @@ export default function CartPage() {
     window.open(whatsappUrl, '_blank');
   };
 
-  if (loading) return null;
+  if (!mounted || loading) return null;
 
   return (
     <div className="pt-48 pb-32 min-h-screen bg-background">
