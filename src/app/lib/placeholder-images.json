@@ -10,43 +10,43 @@
     {
       "id": "collection-celestial",
       "description": "Diamond necklace and earrings collection",
-      "imageUrl": "https://picsum.photos/seed/blinkis-celestial/800/1000",
+      "imageUrl": "https://images.unsplash.com/photo-1605100804567-1ffe942b5cd6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkaWFtb25kJTIwamV3ZWxyeXxlbnwwfHx8fDE3NzIxMTEyMTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "diamond jewelry"
     },
     {
       "id": "collection-verdant",
       "description": "Emerald and gold artisan pieces",
-      "imageUrl": "https://picsum.photos/seed/blinkis-verdant/800/1000",
+      "imageUrl": "https://images.unsplash.com/photo-1764591576264-ad2e0e4e793c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxlbWVyYWxkJTIwamV3ZWxyeXxlbnwwfHx8fDE3NzIxMTEyMTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "emerald jewelry"
     },
     {
       "id": "collection-roseate",
       "description": "Rose gold and pink sapphire selection",
-      "imageUrl": "https://picsum.photos/seed/blinkis-roseate/800/1000",
+      "imageUrl": "https://images.unsplash.com/photo-1623057896740-99f8c2f090fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxyb3NlJTIwZ29sZHxlbnwwfHx8fDE3NzIxMTEyMTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "rose gold"
     },
     {
       "id": "product-ring-1",
       "description": "Signature rose gold diamond ring",
-      "imageUrl": "https://picsum.photos/seed/ring1/800/800",
+      "imageUrl": "https://images.unsplash.com/photo-1589674668791-4889d2bba4c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkaWFtb25kJTIwcmluZ3xlbnwwfHx8fDE3NzIwNTk3ODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "diamond ring"
     },
     {
       "id": "product-necklace-1",
       "description": "Elegant gold pendant necklace",
-      "imageUrl": "https://picsum.photos/seed/necklace1/800/800",
+      "imageUrl": "https://images.unsplash.com/photo-1601121141499-17ae80afc03a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxnb2xkJTIwbmVja2xhY2V8ZW58MHx8fHwxNzcyMTExMjE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "gold necklace"
     },
     {
       "id": "product-earrings-1",
       "description": "Exquisite drop pearl earrings",
-      "imageUrl": "https://picsum.photos/seed/earrings1/800/800",
+      "imageUrl": "https://images.unsplash.com/photo-1719862057229-4dd650b5ccee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZWFybCUyMGVhcnJpbmdzfGVufDB8fHx8MTc3MjExMTIxNXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pearl earrings"
     },
     {
       "id": "bespoke-hero",
       "description": "Jewelry designer working at a bench",
-      "imageUrl": "https://picsum.photos/seed/bespoke/1200/800",
+      "imageUrl": "https://images.unsplash.com/photo-1762970782860-575f62ba05a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxqZXdlbHJ5JTIwY3JhZnR8ZW58MHx8fHwxNzcyMTExMjE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "jewelry craft"
     }
   ]

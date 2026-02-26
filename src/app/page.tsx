@@ -1,7 +1,6 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function Home() {
@@ -22,7 +21,7 @@ export default function Home() {
         </div>
         
         <div className="relative z-10 text-center px-6 flex flex-col items-center animate-fade-in-up">
-          <h1 className="text-[10px] md:text-[11px] mb-12 font-light tracking-[0.6em] uppercase text-white/80">
+          <h1 className="text-[9px] mb-12 font-light tracking-[0.5em] uppercase text-white/80">
             Timeless Elegance
           </h1>
           <Button asChild variant="outline" className="rounded-full px-10 h-12 tracking-[0.3em] uppercase text-[9px] bg-transparent border-white/20 hover:bg-white/10 text-white/90 transition-all duration-500">
