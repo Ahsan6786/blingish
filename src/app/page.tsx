@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -71,7 +72,7 @@ export default function Home() {
         <div className="container mx-auto px-6 text-center animate-fade-in-up">
           <p className="text-[10px] tracking-extreme uppercase text-muted-foreground mb-12">Curated Masterpieces</p>
           <div className="flex flex-col items-center gap-8">
-            <Button asChild className="rounded-full px-8 h-12 tracking-extreme uppercase text-[9px] bg-primary hover:bg-primary/90 transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(195,143,143,0.3)]">
+            <Button asChild className="rounded-full px-8 h-12 tracking-extreme uppercase text-[9px] bg-primary hover:bg-primary/90 transition-all duration-700 border border-white/10">
               <Link href="/collections">
                 Explore the Collection <ArrowRight className="ml-3 w-3 h-3" />
               </Link>
@@ -150,7 +151,7 @@ export default function Home() {
             <h2 className="text-2xl md:text-5xl font-light tracking-luxury mb-16">
               Discover Your Signature Piece
             </h2>
-            <Button asChild className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] bg-primary hover:bg-primary/90 transition-all duration-700 border border-white/10 shadow-[0_0_40px_rgba(195,143,143,0.3)]">
+            <Button asChild className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] bg-primary hover:bg-primary/90 transition-all duration-700 border border-white/10">
               <Link href="/collections">
                 Explore the Collection <ArrowRight className="ml-3 w-4 h-4" />
               </Link>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -117,7 +118,7 @@ export default function CartPage() {
             </div>
 
             <div className="lg:col-span-1">
-              <div className="sticky top-32 bg-primary/5 backdrop-blur-xl border border-white/10 p-10 rounded-[2.5rem] shadow-[0_0_50px_rgba(195,143,143,0.1)]">
+              <div className="sticky top-32 bg-primary/5 backdrop-blur-xl border border-white/10 p-10 rounded-[2.5rem]">
                 <h2 className="text-xl mb-8 tracking-luxury uppercase font-light">Summary</h2>
                 <div className="space-y-6 mb-10">
                   <div className="flex justify-between text-[10px] tracking-extreme uppercase text-muted-foreground">
