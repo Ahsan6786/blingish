@@ -41,8 +41,25 @@ export default function CartPage() {
     localStorage.setItem('blingish-cart', JSON.stringify(newCart));
   };
 
-  // Calculate total items (sum of quantities)
   const totalItems = cartItems.reduce((acc, item) => acc + (item.quantity || 1), 0);
+
+  const handleProceedToInquiry = () => {
+    if (cartItems.length === 0) return;
+
+    const phoneNumber = "917667221743";
+    let message = "Hello Blingish Jewels! I would like to inquire about the following pieces in my collection:\n\n";
+    
+    cartItems.forEach((item, index) => {
+      message += `${index + 1}. ${item.name} (${item.collection}) - Quantity: ${item.quantity || 1}\n`;
+    });
+    
+    message += `\nTotal Items: ${totalItems}\n\nPlease let me know the next steps for my inquiry.`;
+    
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+    
+    window.open(whatsappUrl, '_blank');
+  };
 
   if (loading) return null;
 
@@ -117,7 +134,10 @@ export default function CartPage() {
                   </div>
                 </div>
                 
-                <Button className="w-full h-16 tracking-extreme uppercase text-[10px] bg-primary hover:bg-primary/90 transition-all duration-700 rounded-full">
+                <Button 
+                  onClick={handleProceedToInquiry}
+                  className="w-full h-16 tracking-extreme uppercase text-[10px] bg-primary hover:bg-primary/90 transition-all duration-700 rounded-full"
+                >
                   Proceed to Inquiry <ArrowRight className="ml-3 w-4 h-4" />
                 </Button>
                 <p className="text-[8px] tracking-[0.3em] uppercase text-muted-foreground/60 text-center mt-6 leading-relaxed">
