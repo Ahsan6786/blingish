@@ -25,6 +25,21 @@ const PRODUCTS: Record<string, any> = {
       { label: 'Closure', value: 'Butterfly Back' }
     ]
   },
+  '04': {
+    id: '04',
+    name: 'Veridian Emerald Drops',
+    collection: 'Verdant Aura',
+    price: 'On Inquiry',
+    images: ['/4.png'],
+    description: 'A breathtaking expression of natural beauty, these drops feature vibrant emeralds cradled in 18k yellow gold, designed to catch the light with every movement. The deep green of the stones symbolizes growth and eternal elegance.',
+    story: 'The Veridian collection is a tribute to the lush landscapes of Bihar, where the verdant greens of the riverside meet the ancient filigree artistry of the Karigars. Each stone is ethically sourced and hand-set to preserve its individual character.',
+    specs: [
+      { label: 'Metal', value: '18k Yellow Gold' },
+      { label: 'Stone', value: 'Zambian Emerald' },
+      { label: 'Origin', value: 'London Atelier' },
+      { label: 'Type', value: 'Drop Earring' }
+    ]
+  },
   '02': {
     id: '02',
     name: 'Gold Sun Pendant Necklace',
@@ -62,7 +77,7 @@ export default function ProductPage() {
     if (!isAlreadyInCart) {
       const cartItem = {
         ...product,
-        img: product.images[currentImageIndex],
+        img: product.images[0],
         quantity: 1
       };
       const newCart = [...existingCart, cartItem];

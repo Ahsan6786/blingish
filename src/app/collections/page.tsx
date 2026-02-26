@@ -11,6 +11,13 @@ export default function CollectionsPage() {
       img: '/3.png',
     },
     {
+      id: '04',
+      name: 'Veridian Emerald Drops',
+      collection: 'Verdant Aura',
+      price: 'On Inquiry',
+      img: '/4.png',
+    },
+    {
       id: '02',
       name: 'Gold Sun Pendant Necklace',
       collection: 'Verdant Aura',
