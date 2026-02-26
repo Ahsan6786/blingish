@@ -15,9 +15,6 @@ export default function Footer() {
               <span className="text-3xl font-headline tracking-extreme uppercase text-primary transition-colors group-hover:text-primary/80 leading-none">Blingish</span>
               <span className="text-[10px] tracking-[0.6em] uppercase font-light text-muted-foreground mt-2">Jewels</span>
             </Link>
-            <p className="text-muted-foreground text-sm font-light leading-relaxed max-w-xs tracking-wide">
-              Curating high-end jewelry and bespoke artisan designs for the discerning connoisseur since 2012.
-            </p>
             <div className="flex items-center space-x-5">
               <Link href={instagramUrl} target="_blank" className="text-white/40 hover:text-primary transition-colors duration-500">
                 <Instagram className="w-4 h-4" />
