@@ -68,9 +68,9 @@ export default function Home() {
       <section className="py-24 bg-background flex flex-col items-center justify-center border-b border-white/5">
         <div className="container mx-auto px-6 text-center animate-fade-in-up">
           <p className="text-[10px] tracking-extreme uppercase text-muted-foreground mb-12">Curated Masterpieces</p>
-          <Button asChild className="rounded-full px-16 h-20 tracking-extreme uppercase text-[11px] bg-primary hover:bg-white hover:text-black transition-all duration-700 border border-white/10 shadow-[0_0_50px_rgba(255,102,196,0.2)]">
+          <Button asChild className="rounded-full px-10 h-14 tracking-extreme uppercase text-[10px] bg-[#30001F] hover:bg-white hover:text-black transition-all duration-700 border border-white/10 shadow-[0_0_30px_rgba(48,0,31,0.4)]">
             <Link href="/collections">
-              Explore the Collection <ArrowRight className="ml-3 w-4 h-4" />
+              Explore the Collection <ArrowRight className="ml-3 w-3.5 h-3.5" />
             </Link>
           </Button>
         </div>
