@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -80,7 +79,7 @@ export default function Navbar() {
             <Link 
               key={link.name} 
               href={link.href} 
-              className="text-[11px] font-light tracking-[0.4em] uppercase hover:text-primary transition-colors text-white/70"
+              className="text-[14px] font-light tracking-[0.4em] uppercase hover:text-primary transition-colors text-white/70"
             >
               {link.name}
             </Link>
@@ -89,8 +88,8 @@ export default function Navbar() {
 
         {/* Branding */}
         <Link href="/" className="flex flex-col items-center shrink-0">
-          <span className="text-2xl font-headline tracking-[0.5em] uppercase text-primary leading-none">Blingish</span>
-          <span className="text-[9px] tracking-[0.6em] uppercase font-light text-muted-foreground mt-2">Jewels</span>
+          <span className="text-3xl md:text-5xl font-headline tracking-[0.5em] uppercase text-primary leading-none">Blingish</span>
+          <span className="text-[10px] md:text-[12px] tracking-[0.6em] uppercase font-light text-muted-foreground mt-2">Jewels</span>
         </Link>
 
         {/* Desktop Nav Links Right */}
@@ -99,14 +98,14 @@ export default function Navbar() {
             <Link 
               key={link.name} 
               href={link.href} 
-              className="text-[11px] font-light tracking-[0.4em] uppercase hover:text-primary transition-colors text-white/70"
+              className="text-[14px] font-light tracking-[0.4em] uppercase hover:text-primary transition-colors text-white/70"
             >
               {link.name}
             </Link>
           ))}
           <div className="flex items-center ml-4 border-l border-white/10 pl-8">
             <Link href="/cart" className="relative">
-              <ShoppingBag className="w-4 h-4 text-white/70 hover:text-primary transition-colors" />
+              <ShoppingBag className="w-5 h-5 text-white/70 hover:text-primary transition-colors" />
               {cartCount > 0 && (
                 <span className="absolute -top-2 -right-2 bg-primary text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center animate-in zoom-in">
                   {cartCount}

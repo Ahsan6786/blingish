@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Heart, ArrowRight, Trash2 } from 'lucide-react';
+import { Heart, ArrowRight, Trash2, ArrowLeft } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 
@@ -35,8 +35,13 @@ export default function WishlistPage() {
   if (loading) return null;
 
   return (
-    <div className="pt-32 pb-24">
+    <div className="pt-48 pb-24">
       <div className="container mx-auto px-6">
+        <Link href="/collections" className="inline-flex items-center text-[10px] tracking-extreme uppercase text-muted-foreground hover:text-primary transition-colors mb-12 group">
+          <ArrowLeft className="w-3 h-3 mr-4 transition-transform group-hover:-translate-x-1" />
+          Return to Gallery
+        </Link>
+
         <header className="mb-24 animate-fade-in-up">
           <span className="text-primary text-sm tracking-extreme uppercase mb-4 block">Personal Selection</span>
           <h1 className="text-5xl md:text-7xl mb-8 leading-tight">Your Wishlist</h1>

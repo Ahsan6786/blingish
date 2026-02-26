@@ -1,8 +1,7 @@
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Sparkles, Anchor, Instagram } from 'lucide-react';
+import { ArrowRight, Sparkles, Anchor, Instagram, ArrowLeft } from 'lucide-react';
 
 export default function AboutPage() {
   const instagramUrl = "https://www.instagram.com/blingish_jewels_?igsh=YXUxNjUyemUxZ2x4";
@@ -10,6 +9,11 @@ export default function AboutPage() {
   return (
     <div className="pt-48 pb-32 bg-background min-h-screen">
       <div className="container mx-auto px-6">
+        <Link href="/" className="inline-flex items-center text-[10px] tracking-extreme uppercase text-muted-foreground hover:text-primary transition-colors mb-12 group">
+          <ArrowLeft className="w-3 h-3 mr-4 transition-transform group-hover:-translate-x-1" />
+          Back to Home
+        </Link>
+
         <header className="max-w-4xl mx-auto text-center mb-32 animate-fade-in-up">
           <div className="relative w-32 h-32 mx-auto mb-12">
             <Image 
