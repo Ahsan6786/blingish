@@ -40,10 +40,10 @@ export default function CollectionsPage() {
           </p>
         </header>
 
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-x-4 md:gap-x-12 gap-y-16 md:gap-y-32">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-x-6 md:gap-x-12 gap-y-16 md:gap-y-32">
           {pieces.map((piece) => (
             <Link href={`/product/${piece.id}`} key={piece.id} className="group cursor-pointer">
-              <div className="relative aspect-[4/5] overflow-hidden bg-card mb-6 md:mb-10 rounded-[1rem] md:rounded-[3rem]">
+              <div className="relative aspect-[4/5] overflow-hidden bg-card mb-6 md:mb-10 rounded-[1.5rem] md:rounded-[4rem] border border-white/5 transition-all duration-700 group-hover:border-primary/20">
                 <Image
                   src={piece.img}
                   alt={piece.name}
