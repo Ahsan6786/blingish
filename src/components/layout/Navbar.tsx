@@ -80,7 +80,7 @@ export default function Navbar() {
             <Link 
               key={link.name} 
               href={link.href} 
-              className="text-[9px] font-light tracking-[0.4em] uppercase hover:text-primary transition-colors text-white/70"
+              className="text-[11px] font-light tracking-[0.4em] uppercase hover:text-primary transition-colors text-white/70"
             >
               {link.name}
             </Link>
@@ -89,8 +89,8 @@ export default function Navbar() {
 
         {/* Branding */}
         <Link href="/" className="flex flex-col items-center shrink-0">
-          <span className="text-xl font-headline tracking-[0.5em] uppercase text-primary leading-none">Blingish</span>
-          <span className="text-[7px] tracking-[0.6em] uppercase font-light text-muted-foreground mt-2">Jewels</span>
+          <span className="text-2xl font-headline tracking-[0.5em] uppercase text-primary leading-none">Blingish</span>
+          <span className="text-[9px] tracking-[0.6em] uppercase font-light text-muted-foreground mt-2">Jewels</span>
         </Link>
 
         {/* Desktop Nav Links Right */}
@@ -99,7 +99,7 @@ export default function Navbar() {
             <Link 
               key={link.name} 
               href={link.href} 
-              className="text-[9px] font-light tracking-[0.4em] uppercase hover:text-primary transition-colors text-white/70"
+              className="text-[11px] font-light tracking-[0.4em] uppercase hover:text-primary transition-colors text-white/70"
             >
               {link.name}
             </Link>
