@@ -76,9 +76,12 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-16 lg:gap-32">
             <Link href="/collections" className="group block text-center">
               <div className="relative aspect-[4/5] w-full mb-10 overflow-hidden rounded-[4rem] bg-card/40">
-                <img
-                  src="https://images.unsplash.com/photo-1605100804567-1ffe942b5cd6?q=80&w=1000"
-                  alt="Fine Diamonds"
+                <video
+                  src="/2.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
                   className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 brightness-75"
                 />
               </div>
