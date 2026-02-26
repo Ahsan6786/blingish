@@ -39,20 +39,6 @@ const PRODUCTS: Record<string, any> = {
       { label: 'Origin', value: 'London Atelier' },
       { label: 'Type', value: 'Drop Earring' }
     ]
-  },
-  '02': {
-    id: '02',
-    name: 'Gold Sun Pendant Necklace',
-    collection: 'Verdant Aura',
-    price: 'On Inquiry',
-    images: ['/2.png'],
-    description: 'Capturing the radiant energy of the solstice, this pendant is hand-carved in solid yellow gold, featuring a central brilliant-cut diamond that serves as the heart of its celestial design.',
-    story: 'The Gold Sun Pendant belongs to our Verdant Aura series, celebrating the life-giving warmth of the sun and its historical significance in ancient jewelry craft.',
-    specs: [
-      { label: 'Metal', value: '18k Yellow Gold' },
-      { label: 'Stone', value: 'Brilliant Diamond' },
-      { label: 'Length', value: '18 inches' }
-    ]
   }
 };
 
